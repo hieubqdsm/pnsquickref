@@ -10,21 +10,20 @@
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] }
         }
       }
     }
   </script>
   <style>
     body {
-      background-color: #14110f;
-      background-image: radial-gradient(circle at top, #231c16 0%, #14110f 65%);
-      color: #f5f0e6;
+      background-color: #f1f5f9;
+      color: #0f172a;
       -webkit-tap-highlight-color: transparent;
       padding-bottom: 84px;
     }
     @media (min-width: 768px) {
-      body { padding-bottom: 32px; }
+      body { padding-bottom: 36px; }
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -34,32 +33,32 @@
       justify-content: center;
       width: 38px;
       height: 38px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-weight: 800;
       font-size: 16px;
-      box-shadow: 0 2px 0 rgba(0,0,0,0.45);
+      box-shadow: 0 2px 0 rgba(15, 23, 42, 0.2);
     }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-amber-500 selection:text-stone-950">
+<body class="font-sans antialiased selection:bg-blue-600 selection:text-white">
 
   <!-- ==================== STICKY HEADER ==================== -->
-  <header class="sticky top-0 z-40 bg-stone-950/95 backdrop-blur border-b border-amber-900/40 shadow-xl">
+  <header class="sticky top-0 z-40 bg-slate-900 text-white border-b border-slate-700 shadow-lg">
     <div class="max-w-5xl mx-auto px-3 py-2.5">
       <!-- Top Row: Title & Unit Switcher -->
       <div class="flex items-center justify-between gap-2 flex-wrap">
         <div class="flex items-center gap-2">
           <span class="text-xl">⚔️</span>
           <div>
-            <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-amber-400 leading-tight">
+            <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white leading-tight">
               Sổ Tay Pike &amp; Shotte
             </h1>
-            <p class="text-[11px] text-stone-400 hidden sm:block">Thực Chiến Sa Bàn • Mua Quân • Trình Tự &amp; Phát Sinh</p>
+            <p class="text-[11px] text-slate-300 hidden sm:block">Thực Chiến Sa Bàn • Mua Quân • Trình Tự &amp; Phát Sinh</p>
           </div>
         </div>
 
         <!-- Unit System Toggle -->
-        <div class="flex items-center bg-stone-900 p-0.5 rounded-lg border border-stone-700 text-xs font-bold">
+        <div class="flex items-center bg-slate-800 p-0.5 rounded-lg border border-slate-700 text-xs font-bold">
           <button id="btnUnitCm" onclick="setUnitSystem('cm')" class="px-2.5 py-1.5 rounded-md transition-all">
             Hệ Cm <span class="hidden sm:inline font-normal opacity-80">(1"=1cm)</span>
           </button>
@@ -70,15 +69,15 @@
       </div>
 
       <!-- House Rules Bar -->
-      <div class="mt-2 pt-2 border-t border-stone-800/80 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs">
-        <span class="text-[11px] uppercase tracking-wider font-bold text-amber-500/80">Luật nhà:</span>
-        <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-stone-300 hover:text-white">
-          <input type="checkbox" id="chkRuleAutoMove" onchange="toggleHouseRule('ruleAutoMove')" class="w-4 h-4 accent-amber-500 rounded cursor-pointer">
-          <span><b>Luật nhà 1:</b> Tự động 1 Move</span>
+      <div class="mt-2 pt-2 border-t border-slate-800 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs">
+        <span class="text-[11px] uppercase tracking-wider font-bold text-sky-300">Luật nhà:</span>
+        <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-slate-200 hover:text-white">
+          <input type="checkbox" id="chkRuleAutoMove" onchange="toggleHouseRule('ruleAutoMove')" class="w-4 h-4 accent-blue-500 rounded cursor-pointer">
+          <span><b>Tự động 1 bước đi</b> (Không cần roll 2D6)</span>
         </label>
-        <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-stone-300 hover:text-white">
-          <input type="checkbox" id="chkRule6Save" onchange="toggleHouseRule('rule6Save')" class="w-4 h-4 accent-amber-500 rounded cursor-pointer">
-          <span><b>Luật nhà 2:</b> Mặt 6 luôn Save</span>
+        <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-slate-200 hover:text-white">
+          <input type="checkbox" id="chkRule6Save" onchange="toggleHouseRule('rule6Save')" class="w-4 h-4 accent-blue-500 rounded cursor-pointer">
+          <span><b>Mặt 6 Save luôn cứu được</b></span>
         </label>
       </div>
 
@@ -91,7 +90,7 @@
           📋 Trình Tự Lượt
         </button>
         <button onclick="switchTab('diy')" data-tab="diy" class="tab-btn py-2 px-3 rounded-lg font-bold text-sm flex items-center justify-center gap-1.5 transition-all">
-          ✂️ Cắt Bìa &amp; Đội Hình
+          ✂️ Cắt Bìa &amp; Bàn Đấu
         </button>
       </nav>
     </div>
@@ -102,57 +101,66 @@
 
     <!-- ==================== TAB 1: MUA QUÂN & LỮ ĐOÀN ==================== -->
     <section id="tab-builder" class="tab-panel hidden space-y-4">
+      <!-- Quick Dice Reading Box -->
+      <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-3.5 text-xs sm:text-sm text-indigo-950 shadow-sm">
+        <div class="font-extrabold text-indigo-800 mb-1">🎲 Cách đọc số xúc xắc trong bảng thông số:</div>
+        <p class="leading-relaxed">
+          Con số ở cột <b class="text-blue-700">[HtH]</b> và cột <b class="text-blue-700">[Bắn]</b> chính là <b>số viên xúc xắc D6 bạn cầm lên tay để tung</b>!
+          <span class="text-slate-600">(Ngoại lệ: <b>Pháo binh</b> bắn <b>3 – 2 – 1</b> viên theo tầm gần/trung/xa; <b>Đội hình Nhím</b> chỉ bắn <b>1D6</b> nhưng xoay <b>360°</b>).</span>
+        </p>
+      </div>
+
       <!-- Points Limit & Presets -->
-      <div class="bg-stone-900/90 border border-stone-800 rounded-xl p-3.5 space-y-3 shadow">
+      <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-3 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-1.5 flex-wrap">
-            <span class="text-xs font-bold text-stone-400 mr-1">Mốc điểm:</span>
+            <span class="text-xs font-bold text-slate-500 mr-1">Mốc điểm:</span>
             <button onclick="setPointsLimit(300)" class="pts-btn px-2.5 py-1 rounded-md text-xs font-bold" data-pts="300">300đ</button>
             <button onclick="setPointsLimit(500)" class="pts-btn px-2.5 py-1 rounded-md text-xs font-bold" data-pts="500">500đ</button>
             <button onclick="setPointsLimit(800)" class="pts-btn px-2.5 py-1 rounded-md text-xs font-bold" data-pts="800">800đ</button>
             <button onclick="setPointsLimit(1000)" class="pts-btn px-2.5 py-1 rounded-md text-xs font-bold" data-pts="1000">1000đ</button>
             <button onclick="setPointsLimit(2000)" class="pts-btn px-2.5 py-1 rounded-md text-xs font-bold" data-pts="2000">2000đ</button>
-            <input id="customPtsInput" type="number" min="100" step="50" placeholder="Tự nhập..." onchange="setPointsLimit(parseInt(this.value)||500)" class="w-20 px-2 py-1 rounded-md text-xs bg-stone-950 border border-stone-700 text-amber-400 font-bold focus:outline-none focus:border-amber-500">
+            <input id="customPtsInput" type="number" min="100" step="50" placeholder="Tự nhập..." onchange="setPointsLimit(parseInt(this.value)||500)" class="w-20 px-2 py-1 rounded-md text-xs bg-slate-50 border border-slate-300 text-slate-900 font-bold focus:outline-none focus:border-blue-600">
           </div>
           <div class="flex items-center gap-1.5 flex-wrap">
-            <button onclick="loadPreset(500)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-600/20 text-amber-300 border border-amber-600/40 hover:bg-amber-600/30">
-              ⚡ Tải mẫu 500đ
+            <button onclick="loadPreset(500)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100">
+              ⚡ Mẫu 500đ (~36 miếng)
             </button>
-            <button onclick="loadPreset(800)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-blue-600/20 text-blue-300 border border-blue-600/40 hover:bg-blue-600/30">
-              ⚡ Tải mẫu 800đ
+            <button onclick="loadPreset(800)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100">
+              ⚡ Mẫu 800đ (~52 miếng)
             </button>
-            <button onclick="clearRoster()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-red-900/30 text-red-400 border border-red-800/50 hover:bg-red-900/50">
+            <button onclick="clearRoster()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100">
               🗑️ Xóa hết
             </button>
           </div>
         </div>
 
         <!-- Live Summary Stats -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-stone-800">
-          <div class="bg-stone-950 rounded-lg p-2.5 border border-stone-800">
-            <div class="text-[11px] text-stone-400">Tổng điểm / Mốc</div>
-            <div id="sumPoints" class="text-base sm:text-lg font-extrabold text-amber-400">0 / 500đ</div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-200">
+          <div class="bg-slate-50 rounded-lg p-2.5 border border-slate-200">
+            <div class="text-[11px] text-slate-500 font-medium">Tổng điểm / Mốc</div>
+            <div id="sumPoints" class="text-base sm:text-lg font-extrabold text-blue-700">0 / 500đ</div>
           </div>
-          <div class="bg-stone-950 rounded-lg p-2.5 border border-stone-800">
-            <div class="text-[11px] text-stone-400">Đơn vị chiến đấu</div>
-            <div id="sumUnits" class="text-base sm:text-lg font-extrabold text-emerald-400">0</div>
+          <div class="bg-slate-50 rounded-lg p-2.5 border border-slate-200">
+            <div class="text-[11px] text-slate-500 font-medium">Đơn vị chiến đấu</div>
+            <div id="sumUnits" class="text-base sm:text-lg font-extrabold text-teal-700">0</div>
           </div>
-          <div class="bg-stone-950 rounded-lg p-2.5 border border-stone-800">
-            <div class="text-[11px] text-stone-400">Ngưỡng vỡ trận (&gt;50%)</div>
-            <div id="sumBreak" class="text-base sm:text-lg font-extrabold text-red-400">0 đội</div>
+          <div class="bg-slate-50 rounded-lg p-2.5 border border-slate-200">
+            <div class="text-[11px] text-slate-500 font-medium">Ngưỡng vỡ trận (&gt;50%)</div>
+            <div id="sumBreak" class="text-base sm:text-lg font-extrabold text-rose-700">0 đội</div>
           </div>
-          <div class="bg-stone-950 rounded-lg p-2.5 border border-stone-800">
-            <div class="text-[11px] text-stone-400">Tổng miếng bìa</div>
-            <div id="sumCardboardTotal" class="text-base sm:text-lg font-extrabold text-blue-400">0 miếng</div>
+          <div class="bg-slate-50 rounded-lg p-2.5 border border-slate-200">
+            <div class="text-[11px] text-slate-500 font-medium">Tổng miếng bìa lẻ</div>
+            <div id="sumCardboardTotal" class="text-base sm:text-lg font-extrabold text-indigo-700">0 miếng</div>
           </div>
         </div>
       </div>
 
       <!-- Brigade Manager -->
-      <div class="bg-stone-900/90 border border-stone-800 rounded-xl p-3.5 space-y-2.5">
+      <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2.5 shadow-sm">
         <div class="flex items-center justify-between gap-2 flex-wrap">
-          <div class="text-xs font-bold text-stone-300">🚩 Đang thêm quân vào Cánh (Lữ đoàn):</div>
-          <button onclick="addBrigade()" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-stone-800 hover:bg-stone-700 text-amber-400 border border-stone-700">
+          <div class="text-xs font-bold text-slate-700">🚩 Đang thêm quân vào Cánh (Lữ đoàn):</div>
+          <button onclick="addBrigade()" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300">
             + Thêm Cánh
           </button>
         </div>
@@ -172,15 +180,15 @@
       <div id="unitCatalog" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
 
       <!-- Current Roster Grouped by Brigade -->
-      <div class="bg-stone-900/90 border border-stone-800 rounded-xl p-3.5 space-y-3">
-        <h2 class="text-sm font-extrabold text-amber-400">📜 Danh Sách Quân Đã Mua (Theo Cánh)</h2>
+      <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-3 shadow-sm">
+        <h2 class="text-sm font-extrabold text-slate-900">📜 Danh Sách Quân Đã Mua (Theo Cánh)</h2>
         <div id="rosterView" class="space-y-3"></div>
       </div>
 
       <!-- Auto Cardboard Cut Summary -->
-      <div class="bg-stone-900/90 border border-amber-700/40 rounded-xl p-3.5 space-y-2.5">
-        <h2 class="text-sm font-extrabold text-amber-400">✂️ Chi Tiết Số Miếng Bìa Cần Cắt</h2>
-        <p class="text-xs text-stone-400" id="cardboardScaleNote"></p>
+      <div class="bg-white border border-indigo-200 rounded-xl p-3.5 space-y-2.5 shadow-sm">
+        <h2 class="text-sm font-extrabold text-indigo-800">✂️ Chi Tiết Số Miếng Bìa Lẻ Cần Cắt</h2>
+        <p class="text-xs text-slate-500" id="cardboardScaleNote"></p>
         <div id="cardboardSummary" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
       </div>
     </section>
@@ -188,9 +196,9 @@
     <!-- ==================== TAB 2: TRÌNH TỰ LƯỢT (3 SUB-TABS) ==================== -->
     <section id="tab-turn" class="tab-panel space-y-4">
       <!-- Sub-tabs Bar -->
-      <div class="bg-stone-900 border border-amber-900/40 rounded-xl p-1.5 grid grid-cols-3 gap-1.5 shadow">
+      <div class="bg-white border border-slate-200 rounded-xl p-1.5 grid grid-cols-3 gap-1.5 shadow-sm">
         <button onclick="switchSubTab('p1')" data-sub="p1" class="sub-btn py-2.5 px-2 rounded-lg text-xs sm:text-sm font-extrabold transition-all text-center leading-tight">
-          1. Ra Lệnh &amp; Đi
+          1. Ra Lệnh &amp; Xung Phong
         </button>
         <button onclick="switchSubTab('p2')" data-sub="p2" class="sub-btn py-2.5 px-2 rounded-lg text-xs sm:text-sm font-extrabold transition-all text-center leading-tight">
           2. Pha Bắn
@@ -200,126 +208,152 @@
         </button>
       </div>
 
-      <!-- ==================== SUB-TAB 2.1: PHA 1 — RA LỆNH & DI CHUYỂN ==================== -->
+      <!-- ==================== SUB-TAB 2.1: PHA 1 — RA LỆNH, ĐI & XUNG PHONG ==================== -->
       <div id="sub-p1" class="sub-panel space-y-4">
         <!-- Active Player Box -->
-        <div class="bg-stone-900/95 border border-blue-800/60 rounded-xl overflow-hidden shadow">
-          <div class="bg-blue-950/70 border-b border-blue-900/60 px-4 py-3 flex items-center justify-between gap-2">
-            <h2 class="font-extrabold text-blue-300 text-sm sm:text-base">🔵 BƯỚC 1: BÊN ĐANG ĐI THẢ GÌ?</h2>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-900/70 text-blue-200">Thả 2D6 ≤ Cmd</span>
+        <div class="bg-white border border-blue-200 rounded-xl overflow-hidden shadow-sm">
+          <div class="bg-blue-50 border-b border-blue-200 px-4 py-3 flex items-center justify-between gap-2">
+            <h2 class="font-extrabold text-blue-800 text-sm sm:text-base">🔵 BÊN ĐANG ĐI: RA LỆNH &amp; DI CHUYỂN</h2>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-700 text-white">2D6 ≤ Cmd</span>
           </div>
-          <div class="p-4 space-y-3 text-xs sm:text-sm text-stone-200">
+          <div class="p-4 space-y-3 text-xs sm:text-sm text-slate-700">
             <!-- House Rule 1 Banner -->
-            <div id="p1AutoMoveBanner" class="hidden bg-emerald-950/60 border border-emerald-700/60 rounded-lg p-2.5 text-emerald-300 text-xs">
-              ✅ <b>Luật nhà 1 đang bật:</b> Mọi đơn vị <b>tự động đi được 1 bước</b> miễn phí. Chỉ cần thả 2D6 khi bạn muốn đi <b>2–3 bước</b>!
+            <div id="p1AutoMoveBanner" class="hidden bg-teal-50 border border-teal-300 rounded-lg p-2.5 text-teal-900 text-xs">
+              ✅ <b>Luật nhà đang bật:</b> Mọi đơn vị <b>tự động đi được 1 bước</b> không cần roll. Chỉ cần tung 2D6 khi muốn đi <b>2–3 bước</b>!
             </div>
 
-            <ol class="list-decimal list-inside space-y-1.5 text-stone-300">
-              <li>Chọn ra lệnh cho <b>1 Đơn vị (Unit)</b> hoặc <b>Nhóm sát nhau (Group Move)</b> cùng cánh làm động tác giống hệt nhau.</li>
-              <li>Kiểm tra phạt khoảng cách tới Tướng cánh: quá <b class="text-amber-400" data-dist="12">12 cm</b> ➔ <b>-1 Cmd</b> | quá <b class="text-amber-400" data-dist="24">24 cm</b> ➔ <b>-2 Cmd</b>.</li>
-              <li>Thả <b>2D6</b> so với chỉ số <b>Cmd</b> (đã trừ phạt khoảng cách):</li>
+            <ol class="list-decimal list-inside space-y-1.5">
+              <li>Chọn <b>Roll từng Unit</b> (linh hoạt xoay hướng) hoặc <b>Roll Nhóm (Group Move)</b>: tung 1 lần 2D6 cho các đơn vị đứng sát nhau cùng 1 cánh làm chung 1 động tác.</li>
+              <li><b>Phạt khoảng cách tới Tướng:</b> quá <b class="text-blue-700" data-dist="12">12 cm</b> ➔ <b>-1 Cmd</b> | quá <b class="text-blue-700" data-dist="24">24 cm</b> ➔ <b>-2 Cmd</b>.
+                <span class="text-slate-500">(Mẹo: Mua <b>Tướng phụ 25đ</b> đi kè tổ đội bọc sườn/pháo để tránh phạt).</span>
+              </li>
+              <li><b>Hành động đặc biệt:</b> <b>Follow Me!</b> (Tướng nhập vào 1 Unit duy nhất đi tự động 1 bước — là hành động cuối lượt của Tướng đó); <b>Rally</b> (tung lệnh đạt để hồi 1 máu nếu không cận chiến); <b>Tổng tư lệnh</b> cho tung lại 1 lệnh trượt/lượt.</li>
             </ol>
 
             <!-- Result Table -->
             <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-xs">
+              <table class="w-full text-left border-collapse text-xs border border-slate-200 rounded-lg overflow-hidden">
                 <thead>
-                  <tr class="bg-stone-950 text-stone-400 border-b border-stone-800">
-                    <th class="p-2">So sánh (Cmd trừ 2D6)</th>
+                  <tr class="bg-slate-100 text-slate-600 border-b border-slate-200">
+                    <th class="p-2">Kết quả (Cmd trừ 2D6)</th>
                     <th class="p-2">Số bước</th>
-                    <th class="p-2">Kết quả</th>
+                    <th class="p-2">Hiệu ứng</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-stone-800/80">
-                  <tr><td class="p-2 font-bold text-red-400">Hơn Cmd (Trượt)</td><td class="p-2 font-bold">0 bước</td><td class="p-2 text-stone-300">Đứng im. Tướng cánh đó <b>ngừng ra lệnh</b>.</td></tr>
-                  <tr><td class="p-2 font-bold text-emerald-400">Bằng Cmd (Dư 0)</td><td class="p-2 font-bold">1 bước</td><td class="p-2 text-stone-300">Đi 1 Move hoặc đổi đội hình.</td></tr>
-                  <tr><td class="p-2 font-bold text-emerald-400">Dư 1 – 2 điểm</td><td class="p-2 font-bold">2 bước</td><td class="p-2 text-stone-300">Đủ đi + xoay hoặc vòng bọc sườn.</td></tr>
-                  <tr><td class="p-2 font-bold text-amber-400">Dư 3+ điểm</td><td class="p-2 font-bold">3 bước</td><td class="p-2 text-stone-300">Tối đa 3 bước (dễ bọc hậu).</td></tr>
+                <tbody class="divide-y divide-slate-200">
+                  <tr><td class="p-2 font-bold text-rose-700">Hơn Cmd (Trượt)</td><td class="p-2 font-bold">0 bước</td><td class="p-2">Đứng im. Tướng cánh đó <b>ngừng ra lệnh</b> lượt này.</td></tr>
+                  <tr><td class="p-2 font-bold text-teal-700">Bằng Cmd (Dư 0)</td><td class="p-2 font-bold">1 bước</td><td class="p-2">Đi 1 Move hoặc đổi đội hình.</td></tr>
+                  <tr><td class="p-2 font-bold text-blue-700">Dư 1 – 2 điểm</td><td class="p-2 font-bold">2 bước</td><td class="p-2">Đủ đi + xoay hoặc vòng bọc sườn.</td></tr>
+                  <tr><td class="p-2 font-bold text-indigo-700">Dư 3+ điểm</td><td class="p-2 font-bold">3 bước</td><td class="p-2">Tối đa 3 bước (rất dễ bọc hậu).</td></tr>
                 </tbody>
               </table>
             </div>
 
+            <!-- 1 Move Speeds -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                <div class="text-[11px] text-slate-500">Bộ binh</div>
+                <div class="font-extrabold text-blue-700" data-dist="6">6 cm</div>
+                <div class="text-[10px] text-slate-500">Nhím: 0 hoặc <span data-dist="2">2 cm</span></div>
+              </div>
+              <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                <div class="text-[11px] text-slate-500">Kị binh</div>
+                <div class="font-extrabold text-blue-700" data-dist="12">12 cm</div>
+                <div class="text-[10px] text-slate-500">Cực cơ động</div>
+              </div>
+              <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                <div class="text-[11px] text-slate-500">Pháo nhẹ</div>
+                <div class="font-extrabold text-blue-700" data-dist="6">6 cm</div>
+                <div class="text-[10px] text-slate-500">Trung/Nặng: cố định</div>
+              </div>
+              <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                <div class="text-[11px] text-slate-500">Đổi đội hình</div>
+                <div class="font-extrabold text-blue-700">Tốn 1 bước</div>
+                <div class="text-[10px] text-slate-500">Line ↔ Col ↔ Nhím</div>
+              </div>
+            </div>
+
             <!-- Inline Quick 2D6 Command Roller -->
-            <div class="bg-stone-950 border border-blue-900/50 rounded-xl p-3 space-y-2.5">
-              <div class="text-xs font-extrabold text-blue-300">🎲 Thả nhanh 2D6 Ra Lệnh ngay tại đây</div>
+            <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-3 space-y-2.5">
+              <div class="text-xs font-extrabold text-blue-800">🎲 Thả nhanh 2D6 Ra Lệnh ngay tại đây</div>
               <div class="grid grid-cols-2 gap-2 text-xs">
-                <select id="p1CmdSel" class="p-2 rounded-lg bg-stone-900 border border-stone-700 text-white font-bold">
+                <select id="p1CmdSel" class="p-2 rounded-lg bg-white border border-slate-300 text-slate-900 font-bold">
                   <option value="9">Cmd 9 (Tổng tư lệnh)</option>
                   <option value="8" selected>Cmd 8 (Tướng cánh)</option>
                   <option value="7">Cmd 7 (Tướng phụ)</option>
                 </select>
-                <select id="p1DistSel" class="p-2 rounded-lg bg-stone-900 border border-stone-700 text-white font-bold">
+                <select id="p1DistSel" class="p-2 rounded-lg bg-white border border-slate-300 text-slate-900 font-bold">
                   <option value="0">Trong 12 (0 phạt)</option>
                   <option value="-1">Quá 12 (-1 Cmd)</option>
                   <option value="-2">Quá 24 (-2 Cmd)</option>
                 </select>
               </div>
               <div class="flex items-center gap-2.5 flex-wrap">
-                <button onclick="rollP1Command()" class="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-xs">🎲 Thả 2D6 Ra Lệnh</button>
-                <div id="p1CmdOut" class="text-xs font-bold text-stone-400">Chưa thả</div>
-              </div>
-            </div>
-
-            <!-- 1 Move Speeds -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              <div class="bg-stone-950 p-2.5 rounded-lg border border-stone-800">
-                <div class="text-[11px] text-stone-400">Bộ binh</div>
-                <div class="font-extrabold text-amber-400" data-dist="6">6 cm</div>
-                <div class="text-[10px] text-stone-400">Nhím: 0 – <span data-dist="2">2 cm</span></div>
-              </div>
-              <div class="bg-stone-950 p-2.5 rounded-lg border border-stone-800">
-                <div class="text-[11px] text-stone-400">Kị binh</div>
-                <div class="font-extrabold text-amber-400" data-dist="12">12 cm</div>
-                <div class="text-[10px] text-stone-400">Cực cơ động</div>
-              </div>
-              <div class="bg-stone-950 p-2.5 rounded-lg border border-stone-800">
-                <div class="text-[11px] text-stone-400">Pháo nhẹ</div>
-                <div class="font-extrabold text-amber-400" data-dist="6">6 cm</div>
-                <div class="text-[10px] text-stone-400">Trung/Nặng: cố định</div>
-              </div>
-              <div class="bg-stone-950 p-2.5 rounded-lg border border-stone-800">
-                <div class="text-[11px] text-stone-400">Đổi đội hình</div>
-                <div class="font-extrabold text-amber-400">Tốn 1 bước</div>
-                <div class="text-[10px] text-stone-400">Line ↔ Col ↔ Nhím</div>
+                <button onclick="rollP1Command()" class="px-3.5 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-extrabold text-xs shadow-sm">🎲 Thả 2D6 Ra Lệnh</button>
+                <div id="p1CmdOut" class="text-xs font-bold text-slate-500">Chưa thả</div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Edge Cases in Phase 1 -->
-        <div class="bg-stone-900/95 border border-amber-600/50 rounded-xl overflow-hidden shadow">
-          <div class="bg-amber-950/60 border-b border-amber-800/50 px-4 py-2.5">
-            <h3 class="font-extrabold text-amber-300 text-xs sm:text-sm">⚡ XỬ LÝ PHÁT SINH NGAY TRONG PHA 1</h3>
+        <!-- CHARGE RULES (4 STEPS) -->
+        <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+          <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between gap-2">
+            <h2 class="font-extrabold text-sm sm:text-base">🐎 QUY TẮC XUNG PHONG (CHARGE) — 4 BƯỚC</h2>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-700 text-sky-300">Trong Pha 1</span>
           </div>
-          <div class="p-4 space-y-3 text-xs sm:text-sm text-stone-300">
-            <!-- Phát sinh 1 -->
-            <div class="bg-stone-950 border-l-4 border-amber-500 rounded-r-lg p-3 space-y-1">
-              <div class="font-extrabold text-amber-300">⚠️ Phát sinh 1: Tung trượt lệnh (Tổng 2D6 &gt; Cmd)</div>
-              <p class="text-xs">Đơn vị đứng im, Tướng cánh đó <b>NGỪNG ra lệnh</b> lượt này. <b>Các cánh quân khác KHÔNG bị ảnh hưởng.</b> Tổng tư lệnh có thể dùng quyền cho <b>tung lại 1 lệnh trượt/lượt</b>.</p>
-              <div id="p1FailAutoNote" class="hidden text-xs text-emerald-400 font-bold pt-1">✅ Luật nhà 1: Dù trượt 2D6, đơn vị vẫn tự động đi được 1 bước cơ bản!</div>
+          <div class="p-4 space-y-3 text-xs sm:text-sm text-slate-700">
+            <!-- Step 1 -->
+            <div class="bg-blue-50/70 border-l-4 border-blue-700 rounded-r-lg p-3 space-y-1">
+              <div class="font-extrabold text-blue-800">1. Điều kiện để được Xung phong (Bên Đang Đi):</div>
+              <p class="text-xs">Mục tiêu nằm trong <b>góc nhìn 90° phía trước</b> và đủ bước đi để chạm đế.</p>
+              <p class="text-xs text-slate-600"><b>KHÔNG được xung phong nếu:</b> đang <b>Shaken</b> / <b>Disordered</b>, là <b>Pháo binh</b>, đang xếp <b>Hành quân (4×1)</b> / <b>Nhím (2×2)</b>, hoặc đang bận cận chiến.</p>
             </div>
 
-            <!-- Phát sinh 2: Blunder -->
-            <div class="bg-stone-950 border-l-4 border-red-500 rounded-r-lg p-3 space-y-2">
-              <div class="font-extrabold text-red-400">💥 Phát sinh 2: Ra Đôi 6 (6–6) — Hỏng lệnh (BLUNDER!)</div>
-              <p class="text-xs">Tướng dừng ra lệnh lượt này. Thả ngay <b>1D6</b> để xem đơn vị làm gì:</p>
+            <!-- Step 2: Defender Closing Fire -->
+            <div class="bg-rose-50 border-l-4 border-rose-700 rounded-r-lg p-3 space-y-1">
+              <div class="font-extrabold text-rose-800">2. 🔴 Bên Địch Bắn Chặn (Closing Fire):</div>
+              <p class="text-xs">Nếu bạn lao vào <b>Mặt trước</b> của đội địch có súng/cung/pháo (và họ chưa dính cận chiến), bên thủ được <b>bắn chặn miễn phí 1 loạt</b> ngay trước khi chạm đế: tính như tầm gần (<b>+1 trúng = 3+</b>). Bên xung phong tung <b>Save</b> bình thường.</p>
+            </div>
+
+            <!-- Step 3: Edge Case Stopped Charge -->
+            <div class="bg-teal-50 border-l-4 border-teal-700 rounded-r-lg p-3 space-y-1">
+              <div class="font-extrabold text-teal-800">3. ⚡ Xử lý phát sinh sau Bắn Chặn:</div>
+              <p class="text-xs">Nếu loạt Bắn Chặn làm đội xung phong bị <b>Shaken</b> (mất máu ≥ Sta) hoặc <b>Disordered</b> (dính mặt 6 của Pháo) ➔ <b>Cú xung phong bị chặn đứng!</b> Dừng lại cách địch <b class="text-teal-900" data-dist="3">3 cm</b>, không vào cận chiến.</p>
+            </div>
+
+            <!-- Step 4: Front vs Flank/Rear -->
+            <div class="bg-indigo-50 border-l-4 border-indigo-700 rounded-r-lg p-3 space-y-1">
+              <div class="font-extrabold text-indigo-800">4. 📐 Xác định Mặt trước vs Sườn / Lưng:</div>
+              <p class="text-xs">Tính theo <b>VỊ TRÍ XUẤT PHÁT</b> trước khi di chuyển (không tính góc lúc chạm đế). Nếu phần lớn đội hình xuất phát phía sau đường kẻ kéo dài mặt trước của địch ➔ Tính là <b>Đánh Sườn / Lưng</b>.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Edge Cases in Phase 1 -->
+        <div class="bg-white border border-teal-200 rounded-xl overflow-hidden shadow-sm">
+          <div class="bg-teal-50 border-b border-teal-200 px-4 py-2.5">
+            <h3 class="font-extrabold text-teal-800 text-xs sm:text-sm">⚡ XỬ LÝ PHÁT SINH KHÁC TRONG PHA 1</h3>
+          </div>
+          <div class="p-4 space-y-3 text-xs text-slate-700">
+            <div class="bg-slate-50 border-l-4 border-indigo-600 rounded-r-lg p-3 space-y-1">
+              <div class="font-extrabold text-indigo-800">⚠️ Tung trượt lệnh (Tổng 2D6 &gt; Cmd)</div>
+              <p>Đơn vị đứng im, chỉ riêng Tướng cánh đó <b>ngừng ra lệnh</b> lượt này — <b>các cánh quân khác vẫn đi bình thường</b>. Tổng tư lệnh có thể cho tung lại 1 lệnh trượt/lượt.</p>
+              <div id="p1FailAutoNote" class="hidden text-teal-700 font-bold pt-1">✅ Luật nhà đang bật: Dù trượt 2D6, đơn vị vẫn tự động đi được 1 bước!</div>
+            </div>
+
+            <div class="bg-rose-50/70 border-l-4 border-rose-700 rounded-r-lg p-3 space-y-2">
+              <div class="font-extrabold text-rose-800">💥 Ra Đôi 6 (6–6) — Hỏng lệnh (BLUNDER!)</div>
+              <p>Tướng dừng ra lệnh lượt này. Thả ngay <b>1D6</b> xem đơn vị phản ứng:</p>
               <div class="grid grid-cols-3 gap-1.5 text-center text-[11px]">
-                <div class="bg-stone-900 p-1.5 rounded border border-stone-800"><b class="text-amber-400">1 – 2</b><br>Lùi 1 bước</div>
-                <div class="bg-stone-900 p-1.5 rounded border border-stone-800"><b class="text-stone-300">3 – 4</b><br>Đứng im</div>
-                <div class="bg-stone-900 p-1.5 rounded border border-stone-800"><b class="text-red-400">5 – 6</b><br>Lao tới địch 1 bước</div>
+                <div class="bg-white p-1.5 rounded border border-slate-200"><b class="text-indigo-700">1 – 2</b><br>Lùi 1 bước</div>
+                <div class="bg-white p-1.5 rounded border border-slate-200"><b class="text-slate-700">3 – 4</b><br>Đứng im</div>
+                <div class="bg-white p-1.5 rounded border border-slate-200"><b class="text-rose-700">5 – 6</b><br>Lao về địch 1 bước</div>
               </div>
               <div class="flex items-center gap-2 pt-1 flex-wrap">
-                <button onclick="rollBlunderInline()" class="px-3 py-1.5 rounded-lg bg-red-700 hover:bg-red-600 text-white font-bold text-xs">🎲 Thả 1D6 Blunder</button>
-                <span id="p1BlunderOut" class="text-xs font-extrabold text-amber-400"></span>
+                <button onclick="rollBlunderInline()" class="px-3 py-1.5 rounded-lg bg-rose-700 hover:bg-rose-800 text-white font-bold text-xs shadow-sm">🎲 Thả 1D6 Blunder</button>
+                <span id="p1BlunderOut" class="text-xs font-extrabold text-rose-800"></span>
               </div>
-            </div>
-
-            <!-- Tình huống đặc biệt -->
-            <div class="bg-stone-950 border-l-4 border-blue-500 rounded-r-lg p-3 space-y-1.5 text-xs">
-              <div class="font-extrabold text-blue-300">⚡ Tình huống đặc biệt trong Pha 1:</div>
-              <div>• <b>Follow Me!:</b> Tướng nhập vào <b>1 Unit duy nhất</b> ➔ tự động đi <b>1 bước</b> không cần tung 2D6 (là hành động cuối của Tướng đó lượt này).</div>
-              <div>• <b>Tập hợp (Rally):</b> Thay vì đi, tung lệnh đạt để <b>hồi 1 máu</b> (không áp dụng nếu đang cận chiến).</div>
-              <div>• <b>Xung phong bọc Sườn / Sau lưng:</b> Phải xuất phát với <b>&gt;50% đế</b> nằm trong vùng Sườn hoặc Lưng của địch trước khi lao vào.</div>
             </div>
           </div>
         </div>
@@ -327,92 +361,81 @@
 
       <!-- ==================== SUB-TAB 2.2: PHA 2 — BẮN (SHOOTING) ==================== -->
       <div id="sub-p2" class="sub-panel hidden space-y-4">
-        <!-- Bước 1: Bên bắn -->
-        <div class="bg-stone-900/95 border border-blue-800/60 rounded-xl overflow-hidden shadow">
-          <div class="bg-blue-950/70 border-b border-blue-900/60 px-4 py-3 flex items-center justify-between gap-2">
-            <h2 class="font-extrabold text-blue-300 text-sm sm:text-base">🔵 BƯỚC 1: BÊN BẮN THẢ GÌ? (HIT ROLL)</h2>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-900/70 text-blue-200">Mặc định 4+</span>
+        <!-- Active Shooter -->
+        <div class="bg-white border border-blue-200 rounded-xl overflow-hidden shadow-sm">
+          <div class="bg-blue-50 border-b border-blue-200 px-4 py-3 flex items-center justify-between gap-2">
+            <h2 class="font-extrabold text-blue-800 text-sm sm:text-base">🔵 BÊN ĐANG BẮN THẢ GÌ? (HIT ROLL)</h2>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-700 text-white">Cơ bản 4+</span>
           </div>
-          <div class="p-4 space-y-3 text-xs sm:text-sm text-stone-300">
+          <div class="p-4 space-y-3 text-xs sm:text-sm text-slate-700">
             <ul class="list-disc list-inside space-y-1 text-xs">
-              <li><b>Góc &amp; Mục tiêu:</b> Trong góc <b>90°</b> phía trước (Nhím &amp; Skirmish <b>360°</b>, riêng Nhím chỉ tung <b>1D6</b>). Bắt buộc bắn đội <b>gần nhất</b> (trừ Pháo). Không bắn xuyên quân mình (trừ đứng trên đồi).</li>
-              <li><b>Số viên thả:</b> Thả số viên <b>D6 = Chỉ số Bắn</b>. Riêng <b>Pháo binh</b>: <b>3 viên</b> trong <b data-dist="12">12 cm</b> (+1 trúng) | <b>2 viên</b> tầm trung | <b>1 viên</b> tầm xa; không vừa đi vừa bắn.</li>
+              <li><b>Số viên D6 tung:</b> Bằng chỉ số cột <b>[Bắn]</b>. <i>Ngoại lệ:</i> <b>Nhím</b> chỉ tung <b>1D6</b> (bắn 360°); <b>Pháo binh</b> tung <b>3–2–1</b> theo tầm gần/trung/xa (không vừa đi vừa bắn).</li>
+              <li><b>Góc &amp; Mục tiêu:</b> Quạt <b>90°</b> phía trước (Skirmish &amp; Nhím <b>360°</b>). Bắt buộc bắn đội <b>gần nhất</b> nhìn thấy (trừ Pháo được chọn tự do).</li>
             </ul>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-              <div class="bg-emerald-950/35 border border-emerald-800/50 rounded-lg p-2.5 space-y-1">
-                <div class="font-extrabold text-emerald-400">Cộng điểm trúng (+)</div>
-                <div>• <b>+1:</b> Tầm gần (≤ <b data-dist="6">6 cm</b>) hoặc <b>First Fire</b></div>
-                <div>• <b>+1:</b> Pháo bắn tầm gần (≤ <b data-dist="12">12 cm</b>)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div class="bg-teal-50 border border-teal-200 rounded-lg p-3 space-y-1">
+                <div class="font-extrabold text-teal-800">Cộng điểm trúng (+)</div>
+                <div>• <b>+1:</b> Tầm gần (Súng/Cung ≤ <b data-dist="6">6 cm</b>, Pháo ≤ <b data-dist="12">12 cm</b>) hoặc <b>First Fire</b>.</div>
+                <div>• <b>+1 thêm (Gustavus):</b> Pháo trong Lữ đoàn Gustavus bắn tầm gần (≤ <b data-dist="12">12 cm</b>) ➔ tổng <b>+2</b> (chỉ cần <b>2+</b> trúng, mặt 1 luôn trượt).</div>
               </div>
-              <div class="bg-red-950/35 border border-red-800/50 rounded-lg p-2.5 space-y-1">
-                <div class="font-extrabold text-red-400">Trừ điểm trúng (-)</div>
-                <div>• <b>-1:</b> Tầm xa (&gt; <b data-dist="12">12 cm</b>), Shaken, Disordered, Vừa đi</div>
-                <div>• <b>-1:</b> Bắn vào Skirmish hoặc Địch núp rừng/rào</div>
-                <div>• <b>-2:</b> Địch núp nhà / tường đá (che chắn cứng)</div>
+              <div class="bg-rose-50 border border-rose-200 rounded-lg p-3 space-y-1">
+                <div class="font-extrabold text-rose-800">Trừ điểm trúng (-)</div>
+                <div>• <b>-1:</b> Tầm xa (&gt; <b data-dist="12">12 cm</b> súng/cung), Shaken, Disordered, Vừa di chuyển.</div>
+                <div>• <b>-1:</b> Bắn vào Skirmish hoặc Địch núp rừng / hàng rào.</div>
+                <div>• <b>-2:</b> Địch núp trong nhà / tường đá (che chắn cứng).</div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Bước 2: Bên bị bắn (Địch) -->
-        <div class="bg-stone-900/95 border border-red-800/60 rounded-xl overflow-hidden shadow">
-          <div class="bg-red-950/70 border-b border-red-900/60 px-4 py-3 flex items-center justify-between gap-2">
-            <h2 class="font-extrabold text-red-300 text-sm sm:text-base">🔴 BƯỚC 2: BÊN BỊ BẮN (ĐỊCH) THẢ GÌ? (SAVE ROLL)</h2>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-red-900/70 text-red-200">1D6 / viên trúng</span>
+        <!-- Defender Save -->
+        <div class="bg-white border border-rose-200 rounded-xl overflow-hidden shadow-sm">
+          <div class="bg-rose-50 border-b border-rose-200 px-4 py-3 flex items-center justify-between gap-2">
+            <h2 class="font-extrabold text-rose-800 text-sm sm:text-base">🔴 BÊN BỊ BẮN (ĐỊCH) THẢ GÌ? (SAVE ROLL)</h2>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-700 text-white">1D6 / viên trúng</span>
           </div>
-          <div class="p-4 space-y-3 text-xs sm:text-sm text-stone-300">
-            <p class="text-xs">Với mỗi viên bị bắn trúng, bên địch thả <b>1D6 cứu giáp</b> so với chỉ số <b>Save đã trừ xuyên giáp</b>:</p>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
-              <div class="bg-stone-950 p-2 rounded-lg border border-stone-800"><div class="text-stone-400">Cung (Bow)</div><div class="font-extrabold text-emerald-400">0 Save</div></div>
-              <div class="bg-stone-950 p-2 rounded-lg border border-stone-800"><div class="text-stone-400">Súng (Musket)</div><div class="font-extrabold text-amber-400">-1 Save</div></div>
-              <div class="bg-stone-950 p-2 rounded-lg border border-stone-800"><div class="text-stone-400">Pháo nhẹ/trung</div><div class="font-extrabold text-orange-400">-2 Save</div></div>
-              <div class="bg-stone-950 p-2 rounded-lg border border-stone-800"><div class="text-stone-400">Pháo nặng</div><div class="font-extrabold text-red-400">-3 Save</div></div>
+          <div class="p-4 space-y-3 text-xs text-slate-700">
+            <p>Thả <b>1D6</b> cho mỗi viên bị trúng, so với chỉ số <b>Save đã trừ xuyên giáp</b>. Mỗi viên không cứu được = mất <b>1 máu</b> (đặt token).</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+              <div class="bg-slate-50 p-2 rounded-lg border border-slate-200"><div class="text-slate-500">Cung (Bow)</div><div class="font-extrabold text-teal-700">0 Save</div></div>
+              <div class="bg-slate-50 p-2 rounded-lg border border-slate-200"><div class="text-slate-500">Súng (Musket)</div><div class="font-extrabold text-blue-700">-1 Save</div></div>
+              <div class="bg-slate-50 p-2 rounded-lg border border-slate-200"><div class="text-slate-500">Pháo nhẹ/trung</div><div class="font-extrabold text-indigo-700">-2 Save</div></div>
+              <div class="bg-slate-50 p-2 rounded-lg border border-slate-200"><div class="text-slate-500">Pháo nặng</div><div class="font-extrabold text-rose-700">-3 Save</div></div>
             </div>
-
-            <!-- Dynamic Rule 6 Note -->
             <div id="p2Rule6Note" class="p-2.5 rounded-lg text-xs font-bold"></div>
-
-            <!-- Quick Artillery Save Examples -->
-            <div class="bg-stone-950 rounded-lg p-2.5 border border-stone-800 text-xs space-y-1">
-              <div class="font-bold text-stone-200">Ví dụ nhanh khi ăn đạn Pháo:</div>
-              <div>• <b>Bộ binh (5+):</b> Ăn pháo -2/-3 lên 7+/8+ ➔ <span class="p2-nosave-lbl text-red-400 font-bold">Mất Save</span> *(núp rừng +1 Save vẫn vớt được 6+ khi ăn pháo -2)*.</div>
-              <div>• <b>Kị binh thường (4+):</b> Ăn pháo -2 cứu <b>6+</b> | Ăn pháo nặng -3 ➔ <span class="p2-nosave-lbl text-red-400 font-bold">Mất Save</span>.</div>
-              <div>• <b>Kị binh nặng (3+):</b> Ăn pháo -2 cứu <b>5+</b> | Ăn pháo nặng -3 cứu <b>6+</b>.</div>
-            </div>
           </div>
         </div>
 
-        <!-- Bước 3: Phát sinh ngay sau khi bắn -->
-        <div class="bg-stone-900/95 border border-amber-600/50 rounded-xl overflow-hidden shadow">
-          <div class="bg-amber-950/60 border-b border-amber-800/50 px-4 py-2.5">
-            <h3 class="font-extrabold text-amber-300 text-xs sm:text-sm">⚡ BƯỚC 3: PHÁT SINH NGAY SAU KHI BẮN</h3>
+        <!-- Edge Cases Phase 2 -->
+        <div class="bg-white border border-teal-200 rounded-xl overflow-hidden shadow-sm">
+          <div class="bg-teal-50 border-b border-teal-200 px-4 py-2.5">
+            <h3 class="font-extrabold text-teal-800 text-xs sm:text-sm">⚡ XỬ LÝ PHÁT SINH SAU KHI BẮN</h3>
           </div>
-          <div class="p-4 space-y-3 text-xs text-stone-300">
-            <div class="bg-stone-950 border-l-4 border-orange-500 rounded-r-lg p-2.5">
-              <b class="text-orange-400">💥 Pháo ra mặt 6 tự nhiên:</b> Mục tiêu bị <b>DISORDERED</b> ngay lập tức (-1 bắn, không được xung phong).
+          <div class="p-4 space-y-3 text-xs text-slate-700">
+            <div class="bg-indigo-50/70 border-l-4 border-indigo-600 rounded-r-lg p-2.5">
+              <b class="text-indigo-800">💥 Pháo ra mặt 6 tự nhiên (chưa cộng trừ):</b> Địch bị <b>DISORDERED</b> ngay lập tức (-1 bắn, không được xung phong).
             </div>
-            <div class="bg-stone-950 border-l-4 border-amber-500 rounded-r-lg p-2.5">
-              <b class="text-amber-400">🩸 Tổng máu mất ≥ Stamina:</b> Mục tiêu bị <b>SHAKEN</b> (-1 bắn, -1 cận chiến, không được xung phong).
+            <div class="bg-teal-50/70 border-l-4 border-teal-600 rounded-r-lg p-2.5">
+              <b class="text-teal-800">🩸 Tổng máu mất ≥ Stamina:</b> Địch bị <b>SHAKEN</b> (-1 bắn, -1 cận chiến, không được xung phong).
             </div>
-            <div class="bg-stone-950 border-l-4 border-red-500 rounded-r-lg p-3 space-y-2.5">
-              <div><b class="text-red-400">😱 Đang SHAKEN mà nhận thêm máu từ đạn:</b> Bên bị bắn phải thả <b>BREAK TEST</b> ngay!</div>
-              <!-- Inline Break Test Calculator (Pha 2) -->
-              <div class="bg-stone-900 border border-stone-800 rounded-lg p-2.5 space-y-2">
-                <div class="font-bold text-amber-300">🎲 Máy tính &amp; Thả Break Test (2D6 − máu vượt Stamina)</div>
+            <div class="bg-rose-50/60 border-l-4 border-rose-700 rounded-r-lg p-3 space-y-2.5">
+              <div><b class="text-rose-800">😱 Đang SHAKEN mà nhận thêm máu từ đạn:</b> Bên bị bắn phải thả <b>BREAK TEST</b> ngay!</div>
+              <div class="bg-white border border-slate-200 rounded-lg p-2.5 space-y-2">
+                <div class="font-bold text-slate-800">🎲 Máy tính &amp; Thả Break Test (2D6 − máu vượt Stamina)</div>
                 <div class="grid grid-cols-2 gap-2">
                   <div>
-                    <label class="block text-[11px] text-stone-400 mb-1">Stamina đơn vị</label>
-                    <input id="p2BtSta" type="number" value="3" min="1" max="6" class="w-full p-1.5 rounded bg-stone-950 border border-stone-700 text-white font-bold text-center">
+                    <label class="block text-[11px] text-slate-500 mb-1">Stamina đơn vị</label>
+                    <input id="p2BtSta" type="number" value="3" min="1" max="6" class="w-full p-1.5 rounded bg-slate-50 border border-slate-300 text-slate-900 font-bold text-center">
                   </div>
                   <div>
-                    <label class="block text-[11px] text-stone-400 mb-1">Tổng máu đã mất</label>
-                    <input id="p2BtLoss" type="number" value="4" min="1" max="15" class="w-full p-1.5 rounded bg-stone-950 border border-stone-700 text-white font-bold text-center">
+                    <label class="block text-[11px] text-slate-500 mb-1">Tổng máu đã mất</label>
+                    <input id="p2BtLoss" type="number" value="4" min="1" max="15" class="w-full p-1.5 rounded bg-slate-50 border border-slate-300 text-slate-900 font-bold text-center">
                   </div>
                 </div>
                 <div class="flex items-center gap-2 flex-wrap">
-                  <button onclick="rollBreakInline('p2')" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white font-extrabold text-xs">🎲 Thả Break Test</button>
-                  <div id="p2BtOut" class="text-xs font-extrabold text-stone-400">≤4 Vỡ trận | 5–6 Lùi | 7+ Trụ</div>
+                  <button onclick="rollBreakInline('p2')" class="px-3 py-1.5 rounded-lg bg-rose-700 hover:bg-rose-800 text-white font-extrabold text-xs shadow-sm">🎲 Thả Break Test</button>
+                  <div id="p2BtOut" class="text-xs font-extrabold text-slate-500">≤4 Vỡ trận | 5–6 Lùi | 7+ Trụ</div>
                 </div>
               </div>
             </div>
@@ -422,230 +445,234 @@
 
       <!-- ==================== SUB-TAB 2.3: PHA 3 — CẬN CHIẾN (HAND-TO-HAND) ==================== -->
       <div id="sub-p3" class="sub-panel hidden space-y-4">
-        <!-- Bước 1: 2 phe cùng thả -->
-        <div class="bg-stone-900/95 border border-blue-800/60 rounded-xl overflow-hidden shadow">
-          <div class="bg-blue-950/70 border-b border-blue-900/60 px-4 py-3 flex items-center justify-between gap-2">
-            <h2 class="font-extrabold text-blue-300 text-sm sm:text-base">⚔️ BƯỚC 1: HAI BÊN CÙNG THẢ GÌ? (ĐỒNG THỜI)</h2>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-900/70 text-blue-200">HtH + Save</span>
+        <!-- Both Sides Roll -->
+        <div class="bg-white border border-blue-200 rounded-xl overflow-hidden shadow-sm">
+          <div class="bg-blue-50 border-b border-blue-200 px-4 py-3 flex items-center justify-between gap-2">
+            <h2 class="font-extrabold text-blue-800 text-sm sm:text-base">⚔️ HAI BÊN CÙNG ĐÁNH (ĐỒNG THỜI)</h2>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-700 text-white">HtH + Save</span>
           </div>
-          <div class="p-4 space-y-3 text-xs sm:text-sm text-stone-300">
-            <div class="space-y-1.5">
-              <div class="font-bold text-white">1. Thả Hit Roll (đồng thời):</div>
-              <p class="text-xs">Mỗi bên thả số viên <b>D6 = Chỉ số HtH</b> (cộng <b>+1 viên</b> nếu có Tướng nhập cùng đơn vị).</p>
-              <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-xs">
-                  <tbody class="divide-y divide-stone-800/80 bg-stone-950 rounded-lg overflow-hidden">
-                    <tr><td class="p-2 font-extrabold text-emerald-400 w-16">3+</td><td class="p-2">Kị binh xung phong lượt đầu <b>HOẶC</b> Đánh vào Sườn / Lưng.</td></tr>
-                    <tr><td class="p-2 font-extrabold text-amber-400">4+</td><td class="p-2">Đánh bình thường mặt trước.</td></tr>
-                    <tr><td class="p-2 font-extrabold text-red-400">5+</td><td class="p-2">Quân mình bị Shaken/Disordered <b>HOẶC</b> Kị binh húc mặt trước Pike / Nhím.</td></tr>
-                  </tbody>
-                </table>
-              </div>
+          <div class="p-4 space-y-3 text-xs sm:text-sm text-slate-700">
+            <p class="text-xs">Mỗi bên tung số viên <b>D6 = chỉ số cột [HtH]</b> (cộng <b>+1 viên</b> nếu có Tướng đứng cùng):</p>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs border border-slate-200 rounded-lg overflow-hidden">
+                <tbody class="divide-y divide-slate-200">
+                  <tr><td class="p-2 font-extrabold text-teal-700 bg-teal-50 w-16">3+</td><td class="p-2">Kị binh Charge lượt đầu <b>HOẶC</b> Đánh vào Sườn / Lưng.</td></tr>
+                  <tr><td class="p-2 font-extrabold text-blue-700 bg-blue-50">4+</td><td class="p-2">Đánh bình thường mặt trước.</td></tr>
+                  <tr><td class="p-2 font-extrabold text-rose-700 bg-rose-50">5+</td><td class="p-2">Bị Shaken / Disordered <b>HOẶC</b> Kị binh đâm mặt trước <b>Giáo (Pike) / Nhím</b> (mất hết lợi thế Charge).</td></tr>
+                </tbody>
+              </table>
             </div>
-
-            <div class="bg-stone-950 rounded-lg p-2.5 border border-stone-800 text-xs">
-              <b class="text-red-300">2. Thả Save Roll (đồng thời):</b> Mỗi bên thả <b>1D6</b> cho mỗi viên bị đánh trúng. <i>Chỉ áp dụng <b>-1 Save</b> khi chống Kị binh xung phong lượt đầu; cận chiến thường không trừ Save.</i>
+            <div class="bg-indigo-50 border border-indigo-200 rounded-lg p-2.5 text-xs text-indigo-950">
+              ⭐ <b>Kị binh Hoàng gia (Cavaliers):</b> Được <b>tung lại toàn bộ viên trượt</b> ở lượt Charge đầu tiên!
+            </div>
+            <div class="bg-rose-50 border border-rose-200 rounded-lg p-2.5 text-xs text-rose-950">
+              🔴 <b>Tung Save (đồng thời):</b> Dùng Save gốc — <b>CHỈ trừ -1 Save</b> khi chống Kị binh Charge lượt đầu.
             </div>
           </div>
         </div>
 
-        <!-- Bước 2: Phân thắng bại -->
-        <div class="bg-stone-900/95 border border-stone-700 rounded-xl p-4 space-y-2 text-xs sm:text-sm text-stone-300 shadow">
-          <h2 class="font-extrabold text-amber-400 text-sm sm:text-base">⚖️ BƯỚC 2: TÍNH ĐIỂM PHÂN THẮNG BẠI</h2>
-          <p class="text-xs">So tổng số máu mỗi bên gây ra trong hiệp này. Cộng thêm điểm kết quả:</p>
-          <div class="flex flex-wrap gap-2 text-xs">
-            <span class="px-2.5 py-1 rounded-lg bg-amber-950/60 border border-amber-700/50 text-amber-300 font-bold">+1 nếu có Tướng đứng cùng</span>
-            <span class="px-2.5 py-1 rounded-lg bg-emerald-950/60 border border-emerald-700/50 text-emerald-300 font-bold">+1 nếu đánh vào Sườn / Lưng</span>
+        <!-- Combat Resolution -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-2 text-xs text-slate-700 shadow-sm">
+          <h2 class="font-extrabold text-slate-900 text-sm sm:text-base">⚖️ PHÂN THẮNG BẠI HIỆP CẬN CHIẾN</h2>
+          <p>So tổng số máu mỗi bên gây ra trong hiệp này. Cộng thêm điểm thắng:</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-200 text-blue-800 font-bold">+1 nếu có Tướng đứng cùng</span>
+            <span class="px-2.5 py-1 rounded-lg bg-teal-50 border border-teal-200 text-teal-800 font-bold">+1 nếu đánh vào Sườn / Lưng</span>
           </div>
         </div>
 
-        <!-- Bước 3: Phát sinh sau cận chiến -->
-        <div class="bg-stone-900/95 border border-amber-600/50 rounded-xl overflow-hidden shadow">
-          <div class="bg-amber-950/60 border-b border-amber-800/50 px-4 py-2.5">
-            <h3 class="font-extrabold text-amber-300 text-xs sm:text-sm">⚡ BƯỚC 3: PHÁT SINH SAU KẾT QUẢ CẬN CHIẾN</h3>
+        <!-- Edge Cases Phase 3 -->
+        <div class="bg-white border border-teal-200 rounded-xl overflow-hidden shadow-sm">
+          <div class="bg-teal-50 border-b border-teal-200 px-4 py-2.5">
+            <h3 class="font-extrabold text-teal-800 text-xs sm:text-sm">⚡ XỬ LÝ PHÁT SINH SAU CẬN CHIẾN</h3>
           </div>
-          <div class="p-4 space-y-3 text-xs text-stone-300">
-            <div class="bg-stone-950 border-l-4 border-stone-500 rounded-r-lg p-2.5">
-              <b class="text-stone-200">⚖️ Nếu Hòa:</b> Hai bên đứng nguyên tại chỗ, lượt sau tiếp tục đánh.
+          <div class="p-4 space-y-3 text-xs text-slate-700">
+            <div class="bg-slate-50 border-l-4 border-slate-500 rounded-r-lg p-2.5">
+              <b>⚖️ Nếu Hòa:</b> Hai bên giữ nguyên vị trí, tiếp tục đánh ở lượt sau.
             </div>
 
-            <!-- Bên thua thả gì -->
-            <div class="bg-stone-950 border-l-4 border-red-500 rounded-r-lg p-3 space-y-2.5">
-              <div><b class="text-red-400">🔴 BÊN THUA THẢ GÌ?:</b> Nếu bên thua đã bị <b>Shaken</b> HOẶC thua khi bị húc <b>Sườn/Lưng</b> ➔ Phải thả <b>BREAK TEST</b> ngay!</div>
-              <div class="text-amber-300">⚠️ <b>Lưu ý phát sinh kẹt đường:</b> Nếu Break Test ra <b>5–6 (Rút lui)</b> nhưng phía sau bị chặn không có đường lùi ➔ <b>VỠ TRẬN (Rout) luôn!</b></div>
-
-              <!-- Inline Break Test Calculator (Pha 3) -->
-              <div class="bg-stone-900 border border-stone-800 rounded-lg p-2.5 space-y-2">
-                <div class="font-bold text-amber-300">🎲 Máy tính &amp; Thả Break Test (2D6 − máu vượt Stamina)</div>
+            <div class="bg-rose-50/70 border-l-4 border-rose-700 rounded-r-lg p-3 space-y-2.5">
+              <div><b class="text-rose-800">🔴 Bên Thua thả gì?:</b> Nếu đã bị <b>Shaken</b>, HOẶC thua cách biệt từ 1 máu trở lên khi bị đánh <b>Sườn/Lưng</b> ➔ Phải thả <b>BREAK TEST</b> ngay!</div>
+              <div class="text-indigo-800 font-semibold">⚠️ Nếu ra <b>Retreat (5–6)</b> mà phía sau bị chặn không có đường lùi ➔ <b>VỠ TRẬN (Rout) luôn!</b></div>
+              <div class="bg-white border border-slate-200 rounded-lg p-2.5 space-y-2">
+                <div class="font-bold text-slate-800">🎲 Máy tính &amp; Thả Break Test (2D6 − máu vượt Stamina)</div>
                 <div class="grid grid-cols-2 gap-2">
                   <div>
-                    <label class="block text-[11px] text-stone-400 mb-1">Stamina bên thua</label>
-                    <input id="p3BtSta" type="number" value="3" min="1" max="6" class="w-full p-1.5 rounded bg-stone-950 border border-stone-700 text-white font-bold text-center">
+                    <label class="block text-[11px] text-slate-500 mb-1">Stamina bên thua</label>
+                    <input id="p3BtSta" type="number" value="3" min="1" max="6" class="w-full p-1.5 rounded bg-slate-50 border border-slate-300 text-slate-900 font-bold text-center">
                   </div>
                   <div>
-                    <label class="block text-[11px] text-stone-400 mb-1">Tổng máu đã mất</label>
-                    <input id="p3BtLoss" type="number" value="4" min="1" max="15" class="w-full p-1.5 rounded bg-stone-950 border border-stone-700 text-white font-bold text-center">
+                    <label class="block text-[11px] text-slate-500 mb-1">Tổng máu đã mất</label>
+                    <input id="p3BtLoss" type="number" value="4" min="1" max="15" class="w-full p-1.5 rounded bg-slate-50 border border-slate-300 text-slate-900 font-bold text-center">
                   </div>
                 </div>
                 <div class="flex items-center gap-2 flex-wrap">
-                  <button onclick="rollBreakInline('p3')" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white font-extrabold text-xs">🎲 Thả Break Test</button>
-                  <div id="p3BtOut" class="text-xs font-extrabold text-stone-400">≤4 Vỡ trận | 5–6 Lùi | 7+ Trụ</div>
+                  <button onclick="rollBreakInline('p3')" class="px-3 py-1.5 rounded-lg bg-rose-700 hover:bg-rose-800 text-white font-extrabold text-xs shadow-sm">🎲 Thả Break Test</button>
+                  <div id="p3BtOut" class="text-xs font-extrabold text-slate-500">≤4 Vỡ trận | 5–6 Lùi | 7+ Trụ</div>
                 </div>
               </div>
             </div>
 
-            <!-- Bên thắng làm gì -->
-            <div class="bg-stone-950 border-l-4 border-blue-500 rounded-r-lg p-2.5">
-              <b class="text-blue-300">🐎 BÊN THẮNG LÀM GÌ? (Truy kích — Follow-up):</b> Nếu Kị binh thắng làm địch rút lui/vỡ trận ➔ được quyền <b>lao theo 1 bước</b> đâm tiếp đội phía sau (hoặc chọn đứng lại).
+            <div class="bg-blue-50/70 border-l-4 border-blue-700 rounded-r-lg p-2.5">
+              <b class="text-blue-800">🐎 Kị binh Truy kích (Follow-up):</b> Kị binh thắng làm địch rút lui/vỡ trận được quyền <b>lao theo 1 bước</b>. Nếu đâm tiếp vào đội phía sau vẫn được tính là <b>1 pha Xung phong (Charge) mới</b>!
             </div>
 
-            <!-- Kiểm tra thắng trận -->
-            <div class="bg-amber-950/40 border border-amber-600/50 rounded-lg p-3 text-amber-200">
-              <b class="text-amber-400">🏆 KIỂM TRA THẮNG TRẬN (CUỐI LƯỢT):</b> Nếu tổng số đơn vị chiến đấu bị vỡ trận của 1 phe <b>&gt; 50%</b> (không tính Tướng) ➔ Phe kia <b>THẮNG NGAY LẬP TỨC!</b>
+            <div class="bg-slate-900 text-white rounded-lg p-3">
+              <b class="text-sky-300">🏆 ĐIỀU KIỆN THẮNG TRẬN:</b> Bên nào đánh vỡ <b>quá 50% tổng số đơn vị chiến đấu</b> của địch (không tính Tướng) sẽ <b>THẮNG NGAY LẬP TỨC</b>.
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TAB 3: CẮT BÌA, ĐỘI HÌNH & SA BÀN ==================== -->
+    <!-- ==================== TAB 3: CẮT BÌA, ĐỘI HÌNH & BÀN ĐẤU ==================== -->
     <section id="tab-diy" class="tab-panel hidden space-y-4">
       <!-- Cut Size Table -->
-      <div class="bg-stone-900/90 border border-stone-800 rounded-xl p-4 space-y-3 shadow">
-        <h2 class="text-sm sm:text-base font-extrabold text-amber-400">✂️ Bảng Kích Thước Cắt Bìa Tự Chế (Proxy)</h2>
+      <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-3 shadow-sm">
+        <h2 class="text-sm sm:text-base font-extrabold text-slate-900">✂️ Bảng Kích Thước Cắt Bìa Tự Chế (Tính Theo Miếng Lẻ)</h2>
         <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs">
+          <table class="w-full text-left border-collapse text-xs border border-slate-200 rounded-lg overflow-hidden">
             <thead>
-              <tr class="bg-stone-950 text-stone-400 border-b border-stone-800">
+              <tr class="bg-slate-100 text-slate-600 border-b border-slate-200">
                 <th class="p-2">Loại quân</th>
                 <th class="p-2" id="thDiyCm">Hệ Cm (1"=1cm)</th>
                 <th class="p-2" id="thDiyInch">Hệ Inch (Chuẩn)</th>
-                <th class="p-2">Số miếng / 1 đơn vị</th>
+                <th class="p-2">Số miếng lẻ / 1 đơn vị</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-stone-800/80">
+            <tbody class="divide-y divide-slate-200">
               <tr>
-                <td class="p-2 font-bold">Bộ binh (Pike/Musket)</td>
+                <td class="p-2 font-bold">Bộ binh thường (Pike/Musket)</td>
                 <td class="p-2 diy-cm-cell">2 × 2 cm</td>
                 <td class="p-2 diy-in-cell">4 × 4 cm</td>
-                <td class="p-2 text-stone-300"><b>4 miếng</b> (1×4, 4×1, 2×2)</td>
+                <td class="p-2"><b>4 miếng</b> (1×4, 4×1, 2×2)</td>
               </tr>
               <tr>
                 <td class="p-2 font-bold">Skirmish (Shotte/Bow)</td>
                 <td class="p-2 diy-cm-cell">2 × 2 cm</td>
                 <td class="p-2 diy-in-cell">4 × 4 cm</td>
-                <td class="p-2 text-stone-300"><b>2 miếng</b> (đặt cách 1 cm)</td>
+                <td class="p-2"><b>2 miếng</b> (đặt cách 1 cm)</td>
               </tr>
               <tr>
                 <td class="p-2 font-bold">Kị binh (Mọi loại)</td>
                 <td class="p-2 diy-cm-cell">2,5 × 2,5 cm</td>
                 <td class="p-2 diy-in-cell">5 × 5 cm</td>
-                <td class="p-2 text-stone-300"><b>3 miếng</b> (xếp 1×3)</td>
+                <td class="p-2"><b>3 miếng</b> (xếp ngang 1×3)</td>
               </tr>
               <tr>
                 <td class="p-2 font-bold">Pháo binh</td>
                 <td class="p-2 diy-cm-cell">3 × 3 cm</td>
                 <td class="p-2 diy-in-cell">5 × 6 cm</td>
-                <td class="p-2 text-stone-300"><b>1 miếng</b> / khẩu</td>
+                <td class="p-2"><b>1 miếng</b> / khẩu</td>
               </tr>
               <tr>
                 <td class="p-2 font-bold">Tướng</td>
                 <td class="p-2 diy-cm-cell">Tròn 2 cm</td>
                 <td class="p-2 diy-in-cell">Tròn 3,5 cm</td>
-                <td class="p-2 text-stone-300"><b>1 đế tròn</b> (hoặc đồng xu)</td>
+                <td class="p-2"><b>1 miếng tròn</b> (hoặc đồng xu)</td>
               </tr>
             </tbody>
           </table>
         </div>
+        <div class="bg-indigo-50 border border-indigo-200 rounded-lg p-2.5 text-xs text-indigo-950">
+          <b>📌 Ví dụ tính nhẩm thực tế:</b> 1 phe <b>500đ</b> (~11 đơn vị + 2 Tướng) cần khoảng <b>36 miếng bìa lẻ</b>; 1 phe <b>800đ</b> cần khoảng <b>50 – 55 miếng</b>.
+        </div>
       </div>
 
-      <!-- SVG 1: Firing Arc & 4 Zones -->
-      <div class="bg-stone-900/90 border border-stone-800 rounded-xl p-4 space-y-3 shadow">
-        <h2 class="text-sm sm:text-base font-extrabold text-amber-400">📐 Góc Bắn 90° &amp; 4 Vùng Trước / Sườn / Lưng</h2>
-        <div class="flex justify-center bg-stone-950 rounded-xl p-3 border border-stone-800">
-          <svg viewBox="0 0 300 190" class="w-full max-w-[300px] h-auto">
-            <line x1="105" y1="75" x2="25" y2="5" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5,3"/>
-            <line x1="195" y1="75" x2="275" y2="5" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5,3"/>
-            <line x1="105" y1="115" x2="25" y2="185" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="5,3"/>
-            <line x1="195" y1="115" x2="275" y2="185" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="5,3"/>
-            <polygon points="105,75 195,75 275,5 25,5" fill="rgba(245,158,11,0.13)"/>
-            <rect x="105" y="75" width="90" height="40" rx="5" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2"/>
-            <polygon points="150,62 142,74 158,74" fill="#f59e0b"/>
-            <text x="150" y="99" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">ĐẾ QUÂN</text>
-            <text x="150" y="28" fill="#fbbf24" font-size="11" font-weight="bold" text-anchor="middle">MẶT TRƯỚC (90°)</text>
-            <text x="150" y="42" fill="#fde68a" font-size="9.5" text-anchor="middle">Quạt bắn chuẩn (45° mỗi bên)</text>
-            <text x="45" y="99" fill="#93c5fd" font-size="11" font-weight="bold" text-anchor="middle">SƯỜN TRÁI</text>
-            <text x="255" y="99" fill="#93c5fd" font-size="11" font-weight="bold" text-anchor="middle">SƯỜN PHẢI</text>
-            <text x="150" y="162" fill="#f87171" font-size="11" font-weight="bold" text-anchor="middle">SAU LƯNG (90°)</text>
+      <!-- SVG 1: Firing Arc & Charge Line -->
+      <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-3 shadow-sm">
+        <h2 class="text-sm sm:text-base font-extrabold text-slate-900">📐 Góc Bắn 90°, 4 Vùng &amp; Đường Xét Xung Phong Sườn</h2>
+        <div class="flex justify-center bg-slate-50 rounded-xl p-3 border border-slate-200">
+          <svg viewBox="0 0 320 200" class="w-full max-w-[320px] h-auto">
+            <!-- Extended front line for Charge Flank check -->
+            <line x1="10" y1="78" x2="310" y2="78" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="3,3"/>
+            <!-- 45 deg diagonals -->
+            <line x1="115" y1="78" x2="35" y2="8" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="5,3"/>
+            <line x1="205" y1="78" x2="285" y2="8" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="5,3"/>
+            <line x1="115" y1="118" x2="35" y2="188" stroke="#be123c" stroke-width="1.8" stroke-dasharray="5,3"/>
+            <line x1="205" y1="118" x2="285" y2="188" stroke="#be123c" stroke-width="1.8" stroke-dasharray="5,3"/>
+            <!-- Front arc fill -->
+            <polygon points="115,78 205,78 285,8 35,8" fill="rgba(29, 78, 216, 0.1)"/>
+            <!-- Unit base -->
+            <rect x="115" y="78" width="90" height="40" rx="5" fill="#0f172a" stroke="#1d4ed8" stroke-width="2"/>
+            <polygon points="160,64 152,76 168,76" fill="#1d4ed8"/>
+            <text x="160" y="102" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">ĐẾ QUÂN</text>
+            <!-- Labels -->
+            <text x="160" y="28" fill="#1d4ed8" font-size="11" font-weight="bold" text-anchor="middle">MẶT TRƯỚC (90°)</text>
+            <text x="160" y="42" fill="#475569" font-size="9.5" text-anchor="middle">Góc nhìn &amp; Quạt bắn (45° mỗi bên)</text>
+            <text x="52" y="102" fill="#0f766e" font-size="11" font-weight="bold" text-anchor="middle">SƯỜN TRÁI</text>
+            <text x="268" y="102" fill="#0f766e" font-size="11" font-weight="bold" text-anchor="middle">SƯỜN PHẢI</text>
+            <text x="160" y="168" fill="#be123c" font-size="11" font-weight="bold" text-anchor="middle">SAU LƯNG (90°)</text>
+            <text x="265" y="72" fill="#0f766e" font-size="8.5" font-weight="bold" text-anchor="middle">Đường xét Charge</text>
           </svg>
         </div>
-        <p class="text-xs text-stone-400"><b>Lưu ý:</b> Bọc sườn/sau lưng tính theo vị trí <b>lúc bắt đầu xung phong (&gt;50% đế)</b>. Đội hình <b>Nhím</b> không có sườn hay lưng.</p>
+        <p class="text-xs text-slate-600"><b>Quy tắc Charge Sườn/Lưng:</b> Xuất phát phía sau đường kẻ ngang màu xanh ngọc (kéo dài mặt trước địch) ➔ tính là <b>Đánh Sườn / Lưng</b>.</p>
       </div>
 
       <!-- SVG 2: 3 Formations -->
-      <div class="bg-stone-900/90 border border-stone-800 rounded-xl p-4 space-y-3 shadow">
-        <h2 class="text-sm sm:text-base font-extrabold text-amber-400">🦔 3 Đội Hình Bộ Binh (4 Miếng Bìa &amp; Mũi Tên ▲)</h2>
+      <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-3 shadow-sm">
+        <h2 class="text-sm sm:text-base font-extrabold text-slate-900">🦔 3 Đội Hình Bộ Binh (4 Miếng Bìa &amp; Mũi Tên ▲)</h2>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
-          <div class="bg-stone-950 p-3 rounded-xl border border-stone-800 flex flex-col items-center gap-2">
-            <div class="font-bold text-amber-400 text-xs">Hàng ngang (Line 1×4)</div>
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex flex-col items-center gap-2">
+            <div class="font-bold text-blue-800 text-xs">Hàng ngang (Line 1×4)</div>
             <div class="flex gap-1">
-              <div class="w-8 h-8 bg-blue-900 border border-blue-400 rounded flex items-center justify-center text-amber-400 text-xs font-bold">▲</div>
-              <div class="w-8 h-8 bg-blue-900 border border-blue-400 rounded flex items-center justify-center text-amber-400 text-xs font-bold">▲</div>
-              <div class="w-8 h-8 bg-blue-900 border border-blue-400 rounded flex items-center justify-center text-amber-400 text-xs font-bold">▲</div>
-              <div class="w-8 h-8 bg-blue-900 border border-blue-400 rounded flex items-center justify-center text-amber-400 text-xs font-bold">▲</div>
+              <div class="w-8 h-8 bg-slate-900 border border-blue-500 rounded flex items-center justify-center text-sky-300 text-xs font-bold">▲</div>
+              <div class="w-8 h-8 bg-slate-900 border border-blue-500 rounded flex items-center justify-center text-sky-300 text-xs font-bold">▲</div>
+              <div class="w-8 h-8 bg-slate-900 border border-blue-500 rounded flex items-center justify-center text-sky-300 text-xs font-bold">▲</div>
+              <div class="w-8 h-8 bg-slate-900 border border-blue-500 rounded flex items-center justify-center text-sky-300 text-xs font-bold">▲</div>
             </div>
-            <div class="text-[11px] text-stone-400">Bắn 90° đầy đủ (3D6)</div>
+            <div class="text-[11px] text-slate-500">Bắn 90° đầy đủ (3D6)</div>
           </div>
-          <div class="bg-stone-950 p-3 rounded-xl border border-stone-800 flex flex-col items-center gap-2">
-            <div class="font-bold text-amber-400 text-xs">Hành quân (Column 4×1)</div>
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex flex-col items-center gap-2">
+            <div class="font-bold text-blue-800 text-xs">Hành quân (Column 4×1)</div>
             <div class="flex flex-col gap-0.5">
-              <div class="w-7 h-5 bg-blue-900 border border-blue-400 rounded flex items-center justify-center text-amber-400 text-[10px] font-bold">▲</div>
-              <div class="w-7 h-5 bg-blue-900 border border-blue-400 rounded flex items-center justify-center text-amber-400 text-[10px] font-bold">▲</div>
-              <div class="w-7 h-5 bg-blue-900 border border-blue-400 rounded flex items-center justify-center text-amber-400 text-[10px] font-bold">▲</div>
-              <div class="w-7 h-5 bg-blue-900 border border-blue-400 rounded flex items-center justify-center text-amber-400 text-[10px] font-bold">▲</div>
+              <div class="w-7 h-5 bg-slate-900 border border-blue-500 rounded flex items-center justify-center text-sky-300 text-[10px] font-bold">▲</div>
+              <div class="w-7 h-5 bg-slate-900 border border-blue-500 rounded flex items-center justify-center text-sky-300 text-[10px] font-bold">▲</div>
+              <div class="w-7 h-5 bg-slate-900 border border-blue-500 rounded flex items-center justify-center text-sky-300 text-[10px] font-bold">▲</div>
+              <div class="w-7 h-5 bg-slate-900 border border-blue-500 rounded flex items-center justify-center text-sky-300 text-[10px] font-bold">▲</div>
             </div>
-            <div class="text-[11px] text-stone-400">Không bắn, luồn khe hẹp</div>
+            <div class="text-[11px] text-slate-500">Không bắn, luồn khe hẹp</div>
           </div>
-          <div class="bg-stone-950 p-3 rounded-xl border border-stone-800 flex flex-col items-center gap-2">
-            <div class="font-bold text-amber-400 text-xs">Đội hình Nhím (Hedgehog 2×2)</div>
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex flex-col items-center gap-2">
+            <div class="font-bold text-blue-800 text-xs">Đội hình Nhím (Hedgehog 2×2)</div>
             <div class="grid grid-cols-2 gap-1">
-              <div class="w-8 h-8 bg-blue-900 border border-blue-400 rounded flex items-center justify-center text-amber-400 text-xs font-bold">▲</div>
-              <div class="w-8 h-8 bg-blue-900 border border-blue-400 rounded flex items-center justify-center text-amber-400 text-xs font-bold">►</div>
-              <div class="w-8 h-8 bg-blue-900 border border-blue-400 rounded flex items-center justify-center text-amber-400 text-xs font-bold">◄</div>
-              <div class="w-8 h-8 bg-blue-900 border border-blue-400 rounded flex items-center justify-center text-amber-400 text-xs font-bold">▼</div>
+              <div class="w-8 h-8 bg-slate-900 border border-teal-500 rounded flex items-center justify-center text-teal-300 text-xs font-bold">▲</div>
+              <div class="w-8 h-8 bg-slate-900 border border-teal-500 rounded flex items-center justify-center text-teal-300 text-xs font-bold">►</div>
+              <div class="w-8 h-8 bg-slate-900 border border-teal-500 rounded flex items-center justify-center text-teal-300 text-xs font-bold">◄</div>
+              <div class="w-8 h-8 bg-slate-900 border border-teal-500 rounded flex items-center justify-center text-teal-300 text-xs font-bold">▼</div>
             </div>
-            <div class="text-[11px] text-stone-400">Thủ 360°, bắn 360° (1D6)</div>
+            <div class="text-[11px] text-slate-500">Thủ 360°, bắn 360° (1D6)</div>
           </div>
         </div>
       </div>
 
       <!-- Table 70x110cm Guide -->
-      <div class="bg-stone-900/90 border border-stone-800 rounded-xl p-4 space-y-3 shadow">
-        <h2 class="text-sm sm:text-base font-extrabold text-amber-400">🗺️ Quy Mô Bàn Ăn 70 × 110 cm (Hệ Cm)</h2>
-        <p class="text-xs text-stone-300">Ở hệ Cm (<b>1" = 1 cm</b>), bàn <b>70 × 110 cm</b> tương đương sa bàn <b>9 × 5,8 feet</b> ngoài tiệm — đánh cực tốt từ 500đ đến 2.000đ:</p>
+      <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-3 shadow-sm">
+        <h2 class="text-sm sm:text-base font-extrabold text-slate-900">🗺️ Quy Mô Bàn Ăn 70 × 110 cm (Hệ Cm)</h2>
+        <p class="text-xs text-slate-600">Ở hệ Cm (<b>1" = 1 cm</b>), bàn ăn <b>70 × 110 cm</b> tương đương sa bàn <b>9 × 5,8 feet</b> ngoài tiệm — đánh cực đẹp từ 500đ đến 2.000đ:</p>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-          <div class="bg-stone-950 p-3 rounded-lg border border-stone-800">
-            <div class="font-bold text-emerald-400 mb-1">500 điểm (Cực thoáng)</div>
-            <div class="text-stone-400">~10–12 đội + 2 Tướng. Có thể chặn bớt bàn còn 80×60 cm để vào giao tranh nhanh.</div>
+          <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
+            <div class="font-bold text-teal-700 mb-1">500 điểm (Cực thoáng)</div>
+            <div class="text-slate-600">~10–12 đội + 2 Tướng. Có thể chặn bớt bàn còn 80×60 cm để vào giao tranh nhanh.</div>
           </div>
-          <div class="bg-stone-950 p-3 rounded-lg border border-amber-700/50">
-            <div class="font-bold text-amber-400 mb-1">1.000 điểm (Vừa đẹp nhất)</div>
-            <div class="text-stone-400">~20–24 đội + 3–4 Tướng. Đủ dàn 2–3 tuyến quân và nhiều địa hình.</div>
+          <div class="bg-blue-50 p-3 rounded-lg border border-blue-200">
+            <div class="font-bold text-blue-800 mb-1">1.000 điểm (Vừa đẹp nhất)</div>
+            <div class="text-slate-700">~20–24 đội + 3–4 Tướng. Đủ dàn 2–3 tuyến quân và nhiều địa hình.</div>
           </div>
-          <div class="bg-stone-950 p-3 rounded-lg border border-stone-800">
-            <div class="font-bold text-blue-400 mb-1">1.500 – 2.000 điểm (Đại chiến)</div>
-            <div class="text-stone-400">~30–40 đội + 4–6 Tướng. Hợp đánh đại chiến 2v2 cả buổi.</div>
+          <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
+            <div class="font-bold text-indigo-700 mb-1">1.500 – 2.000 điểm (Đại chiến)</div>
+            <div class="text-slate-600">~30–40 đội + 4–6 Tướng. Hợp đánh đại chiến 2v2 cả buổi.</div>
           </div>
         </div>
       </div>
 
       <!-- DIY Tips -->
-      <div class="bg-stone-900/90 border border-stone-800 rounded-xl p-4 space-y-2 text-xs text-stone-300 shadow">
-        <h2 class="text-sm sm:text-base font-extrabold text-amber-400">🎨 Mẹo Ghi Mặt Bìa &amp; Làm Token</h2>
+      <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-2 text-xs text-slate-700 shadow-sm">
+        <h2 class="text-sm sm:text-base font-extrabold text-slate-900">🎨 Mẹo Làm Bìa, Token &amp; Địa Hình</h2>
         <ul class="list-disc list-inside space-y-1.5">
-          <li><b>Chất liệu:</b> Bìa carton thùng, bìa lịch cứng, hoặc tấm <b>Formex 2–3mm</b> (nhà sách ~15–20k) cắt bằng dao rọc giấy rất phẳng.</li>
-          <li><b>Ký hiệu mặt bìa:</b> Vẽ đường đậm + <b>mũi tên ▲</b> ở cạnh trước. Ghi tắt chỉ số lên 1 miếng đại diện: <code class="bg-stone-950 px-1.5 py-0.5 rounded text-amber-300">P&amp;S | H:6 B:3 | S:5+ | M:3</code>.</li>
-          <li><b>Token:</b> Dùng hạt đậu/xúc xắc nhỏ đánh dấu <b>Máu đã mất</b>; cắt mảnh giấy vàng ghi <b>SHAKEN</b> và giấy cam ghi <b>DISORDERED</b>.</li>
+          <li><b>Chất liệu:</b> Bìa carton thùng, bìa lịch cứng, hoặc tấm <b>Formex dày 2–3mm</b> (nhà sách ~15–20k) cắt bằng dao rọc giấy rất phẳng.</li>
+          <li><b>Ký hiệu mặt bìa:</b> Vẽ đường đậm + <b>mũi tên ▲</b> ở cạnh trước. Ghi tắt chỉ số lên 1 miếng đại diện: <code class="bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded text-blue-800 font-bold">P&amp;S | H:6 B:3 | S:5+ | M:3</code>.</li>
+          <li><b>Token &amp; Địa hình:</b> Dùng hạt đậu/xúc xắc nhỏ đánh dấu <b>Máu đã mất</b>; cắt mảnh giấy ghi <b>SHAKEN</b> và <b>DISORDERED</b>. Cắt bìa phẳng làm <b>ĐỒI</b>, <b>RỪNG</b> (-1 bắn), <b>NHÀ</b> (-2 bắn).</li>
         </ul>
       </div>
     </section>
@@ -653,7 +680,7 @@
   </main>
 
   <!-- ==================== MOBILE BOTTOM NAVIGATION (3 TABS) ==================== -->
-  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-stone-950/95 backdrop-blur border-t border-amber-900/40 grid grid-cols-3 px-1 py-1.5">
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 grid grid-cols-3 px-1 py-1.5 shadow-lg">
     <button onclick="switchTab('builder')" data-tab="builder" class="tab-btn-mob flex flex-col items-center justify-center py-1 rounded-lg text-[11px] font-bold">
       <span class="text-base leading-none mb-1">🛡️</span>Mua Quân
     </button>
@@ -666,22 +693,22 @@
   </nav>
 
   <!-- ==================== FLOATING DICE BUTTON ==================== -->
-  <button onclick="openDiceModal()" class="fixed right-4 bottom-20 md:bottom-6 z-40 bg-amber-500 hover:bg-amber-400 text-stone-950 font-extrabold px-4 py-3 rounded-full shadow-xl shadow-black/70 flex items-center gap-2 text-xs sm:text-sm transition-transform active:scale-95">
+  <button onclick="openDiceModal()" class="fixed right-4 bottom-20 md:bottom-6 z-40 bg-slate-900 hover:bg-slate-800 text-white font-extrabold px-4 py-3 rounded-full shadow-xl flex items-center gap-2 text-xs sm:text-sm border border-slate-700 transition-transform active:scale-95">
     <span class="text-lg leading-none">🎲</span>
     <span>Xúc Xắc</span>
   </button>
 
   <!-- ==================== DICE & QUICK CALC MODAL ==================== -->
-  <div id="diceModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-stone-900 border border-amber-900/50 w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
-      <div class="px-4 py-3 bg-stone-950 border-b border-stone-800 flex items-center justify-between">
-        <h3 class="font-extrabold text-amber-400 text-sm sm:text-base">🎲 Khay Xúc Xắc Nhanh</h3>
-        <button onclick="closeDiceModal()" class="w-8 h-8 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 font-bold">✕</button>
+  <div id="diceModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white border border-slate-200 w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between">
+        <h3 class="font-extrabold text-sm sm:text-base">🎲 Khay Xúc Xắc Nhanh</h3>
+        <button onclick="closeDiceModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold">✕</button>
       </div>
 
-      <div class="grid grid-cols-3 gap-1 p-2 bg-stone-950/70 border-b border-stone-800 text-xs font-bold">
+      <div class="grid grid-cols-3 gap-1 p-2 bg-slate-100 border-b border-slate-200 text-xs font-bold">
         <button onclick="switchDiceTab('cmd')" data-dtab="cmd" class="dtab-btn py-2 rounded-lg">Ra Lệnh 2D6</button>
-        <button onclick="switchDiceTab('d6')" data-dtab="d6" class="dtab-btn py-2 rounded-lg">Bắn / HtH / Save</button>
+        <button onclick="switchDiceTab('d6')" data-dtab="d6" class="dtab-btn py-2 rounded-lg">N viên D6</button>
         <button onclick="switchDiceTab('break')" data-dtab="break" class="dtab-btn py-2 rounded-lg">Break Test</button>
       </div>
 
@@ -690,24 +717,24 @@
         <div id="dtab-cmd" class="dtab-panel space-y-3">
           <div class="grid grid-cols-2 gap-2.5 text-xs">
             <div>
-              <label class="block text-stone-400 mb-1 font-bold">Chỉ số Cmd Tướng</label>
-              <select id="dcCmd" class="w-full p-2 rounded-lg bg-stone-950 border border-stone-700 text-white font-bold">
+              <label class="block text-slate-500 mb-1 font-bold">Chỉ số Cmd Tướng</label>
+              <select id="dcCmd" class="w-full p-2 rounded-lg bg-slate-50 border border-slate-300 text-slate-900 font-bold">
                 <option value="9">Cmd 9 (Tổng tư lệnh)</option>
                 <option value="8" selected>Cmd 8 (Tướng cánh)</option>
                 <option value="7">Cmd 7 (Tướng phụ)</option>
               </select>
             </div>
             <div>
-              <label class="block text-stone-400 mb-1 font-bold">Khoảng cách tới Tướng</label>
-              <select id="dcDist" class="w-full p-2 rounded-lg bg-stone-950 border border-stone-700 text-white font-bold">
+              <label class="block text-slate-500 mb-1 font-bold">Khoảng cách tới Tướng</label>
+              <select id="dcDist" class="w-full p-2 rounded-lg bg-slate-50 border border-slate-300 text-slate-900 font-bold">
                 <option value="0">Trong 12 (0 phạt)</option>
                 <option value="-1">Quá 12 (-1 Cmd)</option>
                 <option value="-2">Quá 24 (-2 Cmd)</option>
               </select>
             </div>
           </div>
-          <button onclick="rollCommandModal()" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-extrabold text-sm">🎲 Tung 2D6 Ra Lệnh</button>
-          <div id="dcResult" class="bg-stone-950 border border-stone-800 rounded-xl p-3 text-center min-h-[76px] flex flex-col items-center justify-center gap-1.5 text-xs text-stone-400">
+          <button onclick="rollCommandModal()" class="w-full py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-extrabold text-sm shadow-sm">🎲 Tung 2D6 Ra Lệnh</button>
+          <div id="dcResult" class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center min-h-[76px] flex flex-col items-center justify-center gap-1.5 text-xs text-slate-500">
             Bấm nút trên để tung 2D6
           </div>
         </div>
@@ -716,12 +743,13 @@
         <div id="dtab-d6" class="dtab-panel hidden space-y-3">
           <div class="grid grid-cols-2 gap-2.5 text-xs">
             <div>
-              <label class="block text-stone-400 mb-1 font-bold">Số viên D6 (1–12)</label>
-              <input id="dnCount" type="number" value="6" min="1" max="12" class="w-full p-2 rounded-lg bg-stone-950 border border-stone-700 text-white font-bold text-center">
+              <label class="block text-slate-500 mb-1 font-bold">Số viên D6 (1–12)</label>
+              <input id="dnCount" type="number" value="6" min="1" max="12" class="w-full p-2 rounded-lg bg-slate-50 border border-slate-300 text-slate-900 font-bold text-center">
             </div>
             <div>
-              <label class="block text-stone-400 mb-1 font-bold">Ngưỡng thành công</label>
-              <select id="dnTarget" class="w-full p-2 rounded-lg bg-stone-950 border border-stone-700 text-white font-bold">
+              <label class="block text-slate-500 mb-1 font-bold">Mốc trúng</label>
+              <select id="dnTarget" class="w-full p-2 rounded-lg bg-slate-50 border border-slate-300 text-slate-900 font-bold">
+                <option value="2">2+ (Pháo Gustavus)</option>
                 <option value="3">3+</option>
                 <option value="4" selected>4+</option>
                 <option value="5">5+</option>
@@ -729,8 +757,8 @@
               </select>
             </div>
           </div>
-          <button onclick="rollND6Modal()" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-extrabold text-sm">🎲 Tung Xúc Xắc</button>
-          <div id="dnResult" class="bg-stone-950 border border-stone-800 rounded-xl p-3 text-center min-h-[84px] flex flex-col items-center justify-center gap-2 text-xs text-stone-400">
+          <button onclick="rollND6Modal()" class="w-full py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-extrabold text-sm shadow-sm">🎲 Tung Xúc Xắc</button>
+          <div id="dnResult" class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center min-h-[84px] flex flex-col items-center justify-center gap-2 text-xs text-slate-500">
             Bấm nút trên để tung
           </div>
         </div>
@@ -739,16 +767,16 @@
         <div id="dtab-break" class="dtab-panel hidden space-y-3">
           <div class="grid grid-cols-2 gap-2.5 text-xs">
             <div>
-              <label class="block text-stone-400 mb-1 font-bold">Stamina đơn vị</label>
-              <input id="dbSta" type="number" value="3" min="1" max="6" class="w-full p-2 rounded-lg bg-stone-950 border border-stone-700 text-white font-bold text-center">
+              <label class="block text-slate-500 mb-1 font-bold">Stamina đơn vị</label>
+              <input id="dbSta" type="number" value="3" min="1" max="6" class="w-full p-2 rounded-lg bg-slate-50 border border-slate-300 text-slate-900 font-bold text-center">
             </div>
             <div>
-              <label class="block text-stone-400 mb-1 font-bold">Tổng máu đã mất</label>
-              <input id="dbLoss" type="number" value="4" min="1" max="15" class="w-full p-2 rounded-lg bg-stone-950 border border-stone-700 text-white font-bold text-center">
+              <label class="block text-slate-500 mb-1 font-bold">Tổng máu đã mất</label>
+              <input id="dbLoss" type="number" value="4" min="1" max="15" class="w-full p-2 rounded-lg bg-slate-50 border border-slate-300 text-slate-900 font-bold text-center">
             </div>
           </div>
-          <button onclick="rollBreakModal()" class="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-extrabold text-sm">🎲 Tung 2D6 Break Test</button>
-          <div id="dbResult" class="bg-stone-950 border border-stone-800 rounded-xl p-3 text-center min-h-[76px] flex flex-col items-center justify-center gap-1.5 text-xs text-stone-400">
+          <button onclick="rollBreakModal()" class="w-full py-2.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-extrabold text-sm shadow-sm">🎲 Tung 2D6 Break Test</button>
+          <div id="dbResult" class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center min-h-[76px] flex flex-col items-center justify-center gap-1.5 text-xs text-slate-500">
             Bấm nút trên để kiểm tra tinh thần
           </div>
         </div>
@@ -764,13 +792,13 @@
       { id: 'cmd_std', cat: 'commander', name: 'Tổng tư lệnh chuẩn', pts: 45, cmd: 9, unique: false, baseType: 'cmd', pieces: 1,
         rules: 'Mỗi lượt cho tung lại 1 lệnh trượt của Tướng cánh.' },
       { id: 'cmd_wing', cat: 'commander', name: 'Tướng Lữ đoàn (Cánh)', pts: 35, cmd: 8, unique: false, baseType: 'cmd', pieces: 1,
-        rules: 'Chỉ huy các đơn vị trong Lữ đoàn của mình.' },
+        rules: 'Chỉ huy 3–6 đơn vị trong cánh.' },
       { id: 'cmd_sub', cat: 'commander', name: 'Tướng phụ (Cấp thấp)', pts: 25, cmd: 7, unique: false, baseType: 'cmd', pieces: 1,
-        rules: 'Giá rẻ, dẫn pháo hoặc lính bọc sườn.' },
+        rules: 'Bản giá rẻ để tách tổ đội lẻ 1–3 đơn vị đi bọc sườn hoặc giữ pháo (tránh phạt khoảng cách >12/-1 Cmd, >24/-2 Cmd); thoải mái chạy Follow Me! hoặc đứng cùng lấy +1 điểm thắng cận chiến.' },
       { id: 'cmd_gustavus', cat: 'commander', name: 'Gustavus Adolphus (Thụy Điển)', pts: 55, cmd: 9, unique: true, baseType: 'cmd', pieces: 1,
-        rules: 'Duy nhất. Tung lại 1 lệnh trượt/lượt; nhập đội +1 HtH; pháo trong Lữ đoàn +1 tầm gần.' },
+        rules: 'Duy nhất. Tung lại 1 lệnh trượt/lượt; đứng cùng đội +1 viên HtH; Pháo trong Lữ đoàn bắn tầm gần (≤12) được +1 điểm trúng (cộng +1 tầm gần = +2 ➔ 2+ trúng, mặt 1 luôn trượt).' },
       { id: 'cmd_rupert', cat: 'commander', name: 'Hoàng tử Rupert (Hoàng gia Anh)', pts: 55, cmd: 9, unique: true, baseType: 'cmd', pieces: 1,
-        rules: 'Duy nhất. Tung lại 1 lệnh trượt/lượt; nhập Kị binh +1 HtH và tung lại viên trượt khi xung phong.' },
+        rules: 'Duy nhất. Tung lại 1 lệnh trượt/lượt; đứng cùng Kị binh +1 viên HtH và tung lại viên trượt lượt Charge đầu.' },
       { id: 'cmd_cromwell', cat: 'commander', name: 'Oliver Cromwell (Nghị viện Anh)', pts: 50, cmd: 9, unique: true, baseType: 'cmd', pieces: 1,
         rules: 'Duy nhất. Tung lại 1 lệnh trượt/lượt; Kị binh trong Lữ đoàn +1 điểm Break Test.' },
 
@@ -784,15 +812,15 @@
       { id: 'inf_musket', cat: 'infantry', name: 'Đội Súng thuần (Musketeers)', pts: 30, move: 6, hth: 3, shoot: '4', range: 18, save: '6+', sta: 3, baseType: 'inf', pieces: 4,
         rules: 'Hỏa lực 4D6, First Fire, -1 Save, yếu cận chiến.' },
       { id: 'inf_shotte', cat: 'infantry', name: 'Súng yểm trợ (Commanded Shotte)', pts: 25, move: 6, hth: 3, shoot: '2', range: 18, save: '6+', sta: 2, baseType: 'skirmish', pieces: 2,
-        rules: 'Skirmish (bắn 360°, qua rừng không phạt, địch bắn -1), -1 Save.' },
+        rules: 'Skirmish 360°, qua rừng không phạt, địch bắn -1, xuyên -1 Save.' },
       { id: 'inf_bow', cat: 'infantry', name: 'Cung thủ (Bowmen)', pts: 20, move: 6, hth: 4, shoot: '3', range: 18, save: '6+', sta: 2, baseType: 'skirmish', pieces: 2,
-        rules: 'Skirmish, 0 xuyên giáp, giá rẻ.' },
+        rules: 'Skirmish 360°, 0 xuyên giáp, giá siêu rẻ.' },
 
       // Cavalry
       { id: 'cav_std', cat: 'cavalry', name: 'Kị binh thường (Harquebusiers)', pts: 40, move: 12, hth: 6, shoot: '1', range: 12, save: '4+', sta: 3, baseType: 'cav', pieces: 3,
         rules: 'Xung phong 3+ (-1 Save), có súng ngắn tầm gần.' },
       { id: 'cav_cavalier', cat: 'cavalry', name: 'Kị binh Hoàng gia (Cavaliers)', pts: 45, move: 12, hth: 6, shoot: '0', range: 0, save: '4+', sta: 3, baseType: 'cav', pieces: 3,
-        rules: 'Xung phong 3+ (-1 Save), tung lại toàn bộ viên trượt lượt đầu.' },
+        rules: 'Xung phong 3+ (-1 Save), tung lại toàn bộ viên trượt lượt Charge đầu.' },
       { id: 'cav_cuirassier', cat: 'cavalry', name: 'Kị binh nặng (Cuirassiers)', pts: 55, move: 12, hth: 7, shoot: '1', range: 12, save: '3+', sta: 3, baseType: 'cav', pieces: 3,
         rules: 'Giáp 3+, xung phong 3+ (-1 Save), khắc tinh mọi loại kị binh.' },
       { id: 'cav_dragoon', cat: 'cavalry', name: 'Long kị binh (Dragoons)', pts: 40, move: 12, hth: 4, shoot: '2', range: 18, save: '5+', sta: 2, baseType: 'cav', pieces: 3,
@@ -802,15 +830,15 @@
 
       // Artillery
       { id: 'art_light', cat: 'artillery', name: 'Pháo nhẹ (Falconet)', pts: 20, move: 6, hth: 1, shoot: '3-2-1', range: 36, rangeBrackets: [12,24,36], saveMod: '-2 Save', save: '6+', sta: 1, baseType: 'art', pieces: 1,
-        rules: 'Đẩy tay đi 6. Xuyên -2 Save, mặt 6 gây Disordered.' },
+        rules: 'Đẩy tay đi 6. Xuyên -2 Save, mặt 6 tự nhiên gây Disordered.' },
       { id: 'art_med', cat: 'artillery', name: 'Pháo trung (Saker)', pts: 30, move: 0, hth: 1, shoot: '3-2-1', range: 48, rangeBrackets: [12,30,48], saveMod: '-2 Save', save: '6+', sta: 2, baseType: 'art', pieces: 1,
-        rules: 'Cố định (chỉ xoay nòng). Xuyên -2 Save, mặt 6 gây Disordered.' },
+        rules: 'Cố định (chỉ xoay nòng). Xuyên -2 Save, mặt 6 tự nhiên gây Disordered.' },
       { id: 'art_heavy', cat: 'artillery', name: 'Pháo nặng (Demi-Cannon)', pts: 40, move: 0, hth: 1, shoot: '3-2-1', range: 60, rangeBrackets: [12,36,60], saveMod: '-3 Save', save: '6+', sta: 2, baseType: 'art', pieces: 1,
-        rules: 'Cố định, phá giáp 3+ xuống 6+. Xuyên -3 Save, mặt 6 gây Disordered.' }
+        rules: 'Cố định, phá giáp 3+ xuống 6+. Xuyên -3 Save, mặt 6 tự nhiên gây Disordered.' }
     ];
 
     // ==================== 2. APP STATE ====================
-    const STORAGE_KEY = 'ps_handbook_v2';
+    const STORAGE_KEY = 'ps_handbook_v3_clean';
     let state = {
       unitSystem: 'cm',
       rule6Save: false,
@@ -872,44 +900,37 @@
       const btnCm = document.getElementById('btnUnitCm');
       const btnIn = document.getElementById('btnUnitInch');
       if (state.unitSystem === 'cm') {
-        btnCm.className = 'px-2.5 py-1.5 rounded-md transition-all bg-amber-500 text-stone-950 font-extrabold';
-        btnIn.className = 'px-2.5 py-1.5 rounded-md transition-all text-stone-400 hover:text-white';
+        btnCm.className = 'px-2.5 py-1.5 rounded-md transition-all bg-blue-600 text-white font-extrabold';
+        btnIn.className = 'px-2.5 py-1.5 rounded-md transition-all text-slate-300 hover:text-white';
       } else {
-        btnIn.className = 'px-2.5 py-1.5 rounded-md transition-all bg-amber-500 text-stone-950 font-extrabold';
-        btnCm.className = 'px-2.5 py-1.5 rounded-md transition-all text-stone-400 hover:text-white';
+        btnIn.className = 'px-2.5 py-1.5 rounded-md transition-all bg-blue-600 text-white font-extrabold';
+        btnCm.className = 'px-2.5 py-1.5 rounded-md transition-all text-slate-300 hover:text-white';
       }
 
       document.getElementById('chkRule6Save').checked = state.rule6Save;
       document.getElementById('chkRuleAutoMove').checked = state.ruleAutoMove;
 
-      // Update House Rule notes in Phase 1 & Phase 2
       document.getElementById('p1AutoMoveBanner').classList.toggle('hidden', !state.ruleAutoMove);
       document.getElementById('p1FailAutoNote').classList.toggle('hidden', !state.ruleAutoMove);
 
       const p2R6 = document.getElementById('p2Rule6Note');
       if (state.rule6Save) {
-        p2R6.className = 'p-2.5 rounded-lg text-xs font-bold bg-emerald-950/60 border border-emerald-700 text-emerald-300';
-        p2R6.textContent = '✅ Luật nhà 2 đang bật: Kể cả bị trừ xuyên giáp quá 6+, tung ra mặt 6 tự nhiên VẪN cứu được giáp!';
+        p2R6.className = 'p-2.5 rounded-lg text-xs font-bold bg-teal-50 border border-teal-300 text-teal-900';
+        p2R6.textContent = '✅ Luật nhà đang bật: Kể cả bị trừ xuyên giáp quá 6+, tung ra mặt 6 tự nhiên VẪN cứu được giáp!';
       } else {
-        p2R6.className = 'p-2.5 rounded-lg text-xs font-bold bg-stone-950 border border-stone-800 text-stone-400';
-        p2R6.textContent = 'ℹ️ Luật chuẩn: Nếu trừ xuyên giáp xong vượt quá 6+ thì mất Save (auto mất máu).';
+        p2R6.className = 'p-2.5 rounded-lg text-xs font-bold bg-slate-100 border border-slate-200 text-slate-600';
+        p2R6.textContent = 'ℹ️ Luật chuẩn: Nếu trừ xuyên giáp vượt quá 6+ thì mất Save (auto mất máu).';
       }
 
-      document.querySelectorAll('.p2-nosave-lbl').forEach(el => {
-        el.textContent = state.rule6Save ? 'Cứu 6+ (Luật nhà 2)' : 'Mất Save';
-        el.className = state.rule6Save ? 'p2-nosave-lbl text-emerald-400 font-bold' : 'p2-nosave-lbl text-red-400 font-bold';
-      });
-
-      // Highlight DIY table columns
       const thCm = document.getElementById('thDiyCm');
       const thIn = document.getElementById('thDiyInch');
-      thCm.className = state.unitSystem === 'cm' ? 'p-2 text-amber-400 font-extrabold' : 'p-2';
-      thIn.className = state.unitSystem === 'inch' ? 'p-2 text-amber-400 font-extrabold' : 'p-2';
+      thCm.className = state.unitSystem === 'cm' ? 'p-2 text-blue-700 font-extrabold' : 'p-2';
+      thIn.className = state.unitSystem === 'inch' ? 'p-2 text-blue-700 font-extrabold' : 'p-2';
       document.querySelectorAll('.diy-cm-cell').forEach(el => {
-        el.className = state.unitSystem === 'cm' ? 'p-2 diy-cm-cell font-extrabold text-amber-400' : 'p-2 diy-cm-cell text-stone-400';
+        el.className = state.unitSystem === 'cm' ? 'p-2 diy-cm-cell font-extrabold text-blue-700' : 'p-2 diy-cm-cell text-slate-500';
       });
       document.querySelectorAll('.diy-in-cell').forEach(el => {
-        el.className = state.unitSystem === 'inch' ? 'p-2 diy-in-cell font-extrabold text-amber-400' : 'p-2 diy-in-cell text-stone-400';
+        el.className = state.unitSystem === 'inch' ? 'p-2 diy-in-cell font-extrabold text-blue-700' : 'p-2 diy-in-cell text-slate-500';
       });
     }
 
@@ -937,15 +958,15 @@
       document.querySelectorAll('.tab-btn').forEach(btn => {
         const active = btn.getAttribute('data-tab') === tab;
         btn.className = active
-          ? 'tab-btn py-2 px-3 rounded-lg font-bold text-sm flex items-center justify-center gap-1.5 transition-all bg-amber-500 text-stone-950 shadow'
-          : 'tab-btn py-2 px-3 rounded-lg font-bold text-sm flex items-center justify-center gap-1.5 transition-all bg-stone-900 text-stone-400 hover:text-white border border-stone-800';
+          ? 'tab-btn py-2 px-3 rounded-lg font-bold text-sm flex items-center justify-center gap-1.5 transition-all bg-blue-600 text-white shadow'
+          : 'tab-btn py-2 px-3 rounded-lg font-bold text-sm flex items-center justify-center gap-1.5 transition-all bg-slate-800 text-slate-300 hover:text-white border border-slate-700';
       });
 
       document.querySelectorAll('.tab-btn-mob').forEach(btn => {
         const active = btn.getAttribute('data-tab') === tab;
         btn.className = active
-          ? 'tab-btn-mob flex flex-col items-center justify-center py-1 rounded-lg text-[11px] font-bold text-amber-400 bg-stone-900'
-          : 'tab-btn-mob flex flex-col items-center justify-center py-1 rounded-lg text-[11px] font-bold text-stone-500';
+          ? 'tab-btn-mob flex flex-col items-center justify-center py-1 rounded-lg text-[11px] font-bold text-blue-700 bg-blue-50'
+          : 'tab-btn-mob flex flex-col items-center justify-center py-1 rounded-lg text-[11px] font-bold text-slate-500';
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -959,8 +980,8 @@
       document.querySelectorAll('.sub-btn').forEach(btn => {
         const active = btn.getAttribute('data-sub') === sub;
         btn.className = active
-          ? 'sub-btn py-2.5 px-2 rounded-lg text-xs sm:text-sm font-extrabold transition-all text-center leading-tight bg-amber-500 text-stone-950 shadow'
-          : 'sub-btn py-2.5 px-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-center leading-tight bg-stone-950 text-stone-400 hover:text-white border border-stone-800';
+          ? 'sub-btn py-2.5 px-2 rounded-lg text-xs sm:text-sm font-extrabold transition-all text-center leading-tight bg-slate-900 text-white shadow'
+          : 'sub-btn py-2.5 px-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-center leading-tight bg-slate-100 text-slate-600 hover:bg-slate-200';
       });
     }
 
@@ -1004,11 +1025,11 @@
         const active = b.id === state.activeBrigadeId;
         const count = state.roster.filter(r => r.brigadeId === b.id).length;
         return `
-          <div class="inline-flex items-center rounded-lg border ${active ? 'bg-amber-500/20 border-amber-500 text-amber-300' : 'bg-stone-950 border-stone-800 text-stone-400'}">
+          <div class="inline-flex items-center rounded-lg border ${active ? 'bg-blue-50 border-blue-600 text-blue-800' : 'bg-slate-50 border-slate-200 text-slate-600'}">
             <button onclick="selectBrigade('${b.id}')" class="px-3 py-1.5 text-xs font-bold whitespace-nowrap">
               ${b.name} <span class="opacity-75">(${count})</span>
             </button>
-            ${state.brigades.length > 1 ? `<button onclick="removeBrigade('${b.id}')" class="pr-2 text-[11px] text-stone-500 hover:text-red-400" title="Xóa cánh">✕</button>` : ''}
+            ${state.brigades.length > 1 ? `<button onclick="removeBrigade('${b.id}')" class="pr-2 text-[11px] text-slate-400 hover:text-rose-600" title="Xóa cánh">✕</button>` : ''}
           </div>
         `;
       }).join('');
@@ -1082,8 +1103,8 @@
         state.activeBrigadeId = 'b1';
         const items = [
           ['cmd_gustavus', 'b1'], ['inf_ps', 'b1'], ['inf_ps', 'b1'], ['inf_ps', 'b1'],
-          ['inf_shotte', 'b1'], ['art_light', 'b1'], ['art_med', 'b1'],
-          ['cmd_wing', 'b2'], ['cav_std', 'b2'], ['cav_std', 'b2'], ['cav_cavalier', 'b2'], ['cav_dragoon', 'b2']
+          ['inf_musket', 'b1'], ['inf_pike', 'b1'], ['inf_shotte', 'b1'], ['inf_shotte', 'b1'], ['art_med', 'b1'],
+          ['cmd_wing', 'b2'], ['cav_std', 'b2'], ['cav_std', 'b2'], ['cav_cavalier', 'b2']
         ];
         items.forEach(([unitId, brigadeId], i) => state.roster.push({ uid: 'p500_' + i, unitId, brigadeId }));
       } else {
@@ -1117,8 +1138,8 @@
       document.querySelectorAll('.pts-btn').forEach(btn => {
         const active = parseInt(btn.getAttribute('data-pts')) === state.pointsLimit;
         btn.className = active
-          ? 'pts-btn px-2.5 py-1 rounded-md text-xs font-extrabold bg-amber-500 text-stone-950'
-          : 'pts-btn px-2.5 py-1 rounded-md text-xs font-bold bg-stone-800 text-stone-300 hover:bg-stone-700';
+          ? 'pts-btn px-2.5 py-1 rounded-md text-xs font-extrabold bg-slate-900 text-white'
+          : 'pts-btn px-2.5 py-1 rounded-md text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200';
       });
 
       let totalPts = 0, combatCount = 0, totalPieces = 0;
@@ -1134,8 +1155,8 @@
       const sumPtsEl = document.getElementById('sumPoints');
       sumPtsEl.textContent = `${totalPts} / ${state.pointsLimit}đ`;
       sumPtsEl.className = totalPts > state.pointsLimit
-        ? 'text-base sm:text-lg font-extrabold text-red-400'
-        : 'text-base sm:text-lg font-extrabold text-amber-400';
+        ? 'text-base sm:text-lg font-extrabold text-rose-700'
+        : 'text-base sm:text-lg font-extrabold text-blue-700';
 
       document.getElementById('sumUnits').textContent = combatCount;
       document.getElementById('sumBreak').textContent = `${breakAt} đội`;
@@ -1146,8 +1167,8 @@
       document.querySelectorAll('.cat-btn').forEach(btn => {
         const active = btn.getAttribute('data-cat') === state.catFilter;
         btn.className = active
-          ? 'cat-btn px-3 py-1.5 rounded-lg text-xs font-extrabold whitespace-nowrap bg-amber-500 text-stone-950'
-          : 'cat-btn px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap bg-stone-900 text-stone-400 border border-stone-800 hover:text-white';
+          ? 'cat-btn px-3 py-1.5 rounded-lg text-xs font-extrabold whitespace-nowrap bg-slate-900 text-white'
+          : 'cat-btn px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap bg-white text-slate-600 border border-slate-200 hover:bg-slate-100';
       });
 
       const list = UNITS.filter(u => state.catFilter === 'all' || u.cat === state.catFilter);
@@ -1161,39 +1182,40 @@
         if (u.cat === 'commander') {
           statsHtml = `
             <div class="flex items-center gap-2 text-xs">
-              <span class="px-2 py-0.5 rounded bg-blue-950 text-blue-300 border border-blue-800 font-bold">Cmd ${u.cmd}</span>
-              ${u.unique ? `<span class="px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-800 font-bold">Duy nhất</span>` : ''}
+              <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-200 font-bold">Cmd ${u.cmd}</span>
+              ${u.unique ? `<span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-indigo-200 font-bold">Duy nhất</span>` : ''}
+              <span class="text-[11px] text-slate-500">✂️ 1 miếng tròn</span>
             </div>
           `;
         } else {
           const rangeStr = u.rangeBrackets ? `${fmtDist(u.range)} (${u.rangeBrackets.join('/')})` : fmtDist(u.range);
           statsHtml = `
-            <div class="grid grid-cols-5 gap-1 text-center text-[11px] bg-stone-950 p-1.5 rounded-lg border border-stone-800">
-              <div><div class="text-stone-500">Đi</div><div class="font-bold text-white">${u.move ? fmtDist(u.move) : '0'}</div></div>
-              <div><div class="text-stone-500">HtH</div><div class="font-bold text-amber-400">${u.hth}</div></div>
-              <div><div class="text-stone-500">Bắn</div><div class="font-bold text-amber-400">${u.shoot}</div></div>
-              <div><div class="text-stone-500">Save</div><div class="font-bold text-emerald-400">${u.save}</div></div>
-              <div><div class="text-stone-500">Sta</div><div class="font-bold text-blue-400">${u.sta}</div></div>
+            <div class="grid grid-cols-5 gap-1 text-center text-[11px] bg-slate-50 p-1.5 rounded-lg border border-slate-200">
+              <div><div class="text-slate-500">Đi</div><div class="font-bold text-slate-900">${u.move ? fmtDist(u.move) : '0'}</div></div>
+              <div><div class="text-slate-500">HtH</div><div class="font-extrabold text-blue-700">${u.hth}</div></div>
+              <div><div class="text-slate-500">Bắn</div><div class="font-extrabold text-blue-700">${u.shoot}</div></div>
+              <div><div class="text-slate-500">Save</div><div class="font-bold text-teal-700">${u.save}</div></div>
+              <div><div class="text-slate-500">Sta</div><div class="font-bold text-indigo-700">${u.sta}</div></div>
             </div>
-            <div class="text-[11px] text-stone-400">🎯 Tầm bắn: <b class="text-stone-200">${rangeStr}</b>${u.saveMod ? ` • Xuyên: <b class="text-red-400">${u.saveMod}</b>` : ''} • ✂️ ${u.pieces} miếng</div>
+            <div class="text-[11px] text-slate-500">🎯 Tầm: <b class="text-slate-800">${rangeStr}</b>${u.saveMod ? ` • Xuyên: <b class="text-rose-700">${u.saveMod}</b>` : ''} • ✂️ <b>${u.pieces} miếng</b></div>
           `;
         }
 
         return `
-          <div class="bg-stone-900/90 border ${count > 0 ? 'border-amber-600/60' : 'border-stone-800'} rounded-xl p-3 flex flex-col justify-between gap-2">
+          <div class="bg-white border ${count > 0 ? 'border-blue-500 ring-1 ring-blue-100' : 'border-slate-200'} rounded-xl p-3 flex flex-col justify-between gap-2 shadow-sm">
             <div class="flex items-start justify-between gap-2">
               <div>
-                <div class="font-bold text-sm text-white leading-snug">${u.name}</div>
-                <div class="text-xs font-extrabold text-amber-400">${u.pts} điểm</div>
+                <div class="font-bold text-sm text-slate-900 leading-snug">${u.name}</div>
+                <div class="text-xs font-extrabold text-blue-700">${u.pts} điểm</div>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                <button onclick="removeOneUnit('${u.id}')" ${count === 0 ? 'disabled' : ''} class="w-8 h-8 rounded-lg bg-stone-800 hover:bg-stone-700 disabled:opacity-30 font-extrabold text-base flex items-center justify-center">−</button>
-                <span class="w-6 text-center font-extrabold text-sm ${count > 0 ? 'text-amber-400' : 'text-stone-500'}">${count}</span>
-                <button onclick="addUnit('${u.id}')" ${disabledAdd ? 'disabled' : ''} class="w-8 h-8 rounded-lg bg-amber-500 hover:bg-amber-400 disabled:opacity-30 text-stone-950 font-extrabold text-base flex items-center justify-center" title="Thêm vào Cánh đang chọn">+</button>
+                <button onclick="removeOneUnit('${u.id}')" ${count === 0 ? 'disabled' : ''} class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 disabled:opacity-30 font-extrabold text-base flex items-center justify-center border border-slate-300">−</button>
+                <span class="w-6 text-center font-extrabold text-sm ${count > 0 ? 'text-blue-700' : 'text-slate-400'}">${count}</span>
+                <button onclick="addUnit('${u.id}')" ${disabledAdd ? 'disabled' : ''} class="w-8 h-8 rounded-lg bg-blue-700 hover:bg-blue-800 disabled:opacity-30 text-white font-extrabold text-base flex items-center justify-center" title="Thêm vào Cánh đang chọn">+</button>
               </div>
             </div>
             ${statsHtml}
-            <div class="text-[11px] text-stone-400 leading-relaxed">${u.rules}</div>
+            <div class="text-[11px] text-slate-600 leading-relaxed">${u.rules}</div>
           </div>
         `;
       }).join('');
@@ -1202,7 +1224,7 @@
     function renderRosterView() {
       const wrap = document.getElementById('rosterView');
       if (state.roster.length === 0) {
-        wrap.innerHTML = `<div class="text-xs text-stone-500 text-center py-4">Chưa có đơn vị nào. Bấm dấu <b>+</b> hoặc chọn <b>Tải mẫu 500đ / 800đ</b>.</div>`;
+        wrap.innerHTML = `<div class="text-xs text-slate-500 text-center py-4">Chưa có đơn vị nào. Bấm dấu <b>+</b> hoặc chọn <b>Mẫu 500đ / 800đ</b>.</div>`;
         return;
       }
 
@@ -1210,24 +1232,24 @@
         const items = state.roster.filter(r => r.brigadeId === b.id);
         const bPts = items.reduce((s, r) => s + (UNITS.find(u => u.id === r.unitId)?.pts || 0), 0);
         return `
-          <div class="bg-stone-950 border border-stone-800 rounded-lg p-2.5 space-y-1.5">
-            <div class="flex items-center justify-between text-xs font-bold text-amber-400 pb-1 border-b border-stone-800">
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-bold text-blue-800 pb-1 border-b border-slate-200">
               <span>🚩 ${b.name} (${items.length})</span>
               <span>${bPts}đ</span>
             </div>
-            ${items.length === 0 ? `<div class="text-[11px] text-stone-500 italic">Trống</div>` : items.map(item => {
+            ${items.length === 0 ? `<div class="text-[11px] text-slate-400 italic">Trống</div>` : items.map(item => {
               const def = UNITS.find(u => u.id === item.unitId);
               if (!def) return '';
               return `
                 <div class="flex items-center justify-between gap-2 text-xs py-1">
-                  <span class="text-stone-200 truncate">${def.cat === 'commander' ? '👑 ' : ''}${def.name} <b class="text-amber-400">(${def.pts}đ)</b></span>
+                  <span class="text-slate-800 truncate">${def.cat === 'commander' ? '👑 ' : ''}${def.name} <b class="text-blue-700">(${def.pts}đ)</b></span>
                   <div class="flex items-center gap-1.5 shrink-0">
                     ${state.brigades.length > 1 ? `
-                      <select onchange="moveRosterInstance('${item.uid}', this.value)" class="bg-stone-900 border border-stone-700 rounded px-1.5 py-0.5 text-[11px] text-stone-300">
+                      <select onchange="moveRosterInstance('${item.uid}', this.value)" class="bg-white border border-slate-300 rounded px-1.5 py-0.5 text-[11px] text-slate-700">
                         ${state.brigades.map(ob => `<option value="${ob.id}" ${ob.id === item.brigadeId ? 'selected' : ''}>${ob.name}</option>`).join('')}
                       </select>
                     ` : ''}
-                    <button onclick="removeRosterInstance('${item.uid}')" class="text-stone-500 hover:text-red-400 px-1 font-bold">✕</button>
+                    <button onclick="removeRosterInstance('${item.uid}')" class="text-slate-400 hover:text-rose-600 px-1 font-bold">✕</button>
                   </div>
                 </div>
               `;
@@ -1259,10 +1281,10 @@
       ];
 
       document.getElementById('cardboardSummary').innerHTML = cards.map(c => `
-        <div class="bg-stone-950 border border-stone-800 rounded-lg p-2 text-center">
-          <div class="text-[11px] text-stone-400">${c.lbl}</div>
-          <div class="text-base font-extrabold ${c.qty > 0 ? 'text-amber-400' : 'text-stone-600'}">${c.qty} miếng</div>
-          <div class="text-[10px] text-stone-500">${c.size}</div>
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-2 text-center">
+          <div class="text-[11px] text-slate-500">${c.lbl}</div>
+          <div class="text-base font-extrabold ${c.qty > 0 ? 'text-indigo-700' : 'text-slate-400'}">${c.qty} miếng</div>
+          <div class="text-[10px] text-slate-500">${c.size}</div>
         </div>
       `).join('');
     }
@@ -1274,11 +1296,11 @@
       const d2 = Math.floor(Math.random() * 6) + 1;
       const sum = d1 + d2;
       const diff = effCmd - sum;
-      if (d1 === 6 && d2 === 6) return { d1, d2, cls: 'text-red-400', msg: `🔥 ĐÔI 6 (12) — BLUNDER! Tướng dừng ra lệnh.` };
-      if (diff < 0) return { d1, d2, cls: 'text-red-400', msg: `❌ Tổng ${sum} > ${effCmd} — TRƯỢT LỆNH${state.ruleAutoMove ? ' (vẫn đi 1 bước Luật nhà 1)' : ' (0 bước)'}.` };
-      if (diff === 0) return { d1, d2, cls: 'text-emerald-400', msg: `✅ Tổng ${sum} = ${effCmd} — ĐI 1 BƯỚC!` };
-      if (diff <= 2) return { d1, d2, cls: 'text-emerald-400', msg: `✅ Tổng ${sum} (dư ${diff}) — ĐI 2 BƯỚC!` };
-      return { d1, d2, cls: 'text-amber-400', msg: `🌟 Tổng ${sum} (dư ${diff}) — ĐI 3 BƯỚC!` };
+      if (d1 === 6 && d2 === 6) return { d1, d2, cls: 'text-rose-700', msg: `💥 ĐÔI 6 (12) — BLUNDER! Tướng dừng ra lệnh.` };
+      if (diff < 0) return { d1, d2, cls: 'text-rose-700', msg: `❌ Tổng ${sum} > ${effCmd} — TRƯỢT LỆNH${state.ruleAutoMove ? ' (vẫn đi 1 bước Luật nhà)' : ' (0 bước)'}.` };
+      if (diff === 0) return { d1, d2, cls: 'text-teal-700', msg: `✅ Tổng ${sum} = ${effCmd} — ĐI 1 BƯỚC!` };
+      if (diff <= 2) return { d1, d2, cls: 'text-blue-700', msg: `✅ Tổng ${sum} (dư ${diff}) — ĐI 2 BƯỚC!` };
+      return { d1, d2, cls: 'text-indigo-700', msg: `🌟 Tổng ${sum} (dư ${diff}) — ĐI 3 BƯỚC!` };
     }
 
     function rollP1Command() {
@@ -1300,9 +1322,9 @@
       const sum = d1 + d2;
       const excess = Math.max(0, loss - sta);
       const finalVal = sum - excess;
-      if (finalVal <= 4) return { cls: 'text-red-400', text: `[${d1}+${d2}=${sum}] − ${excess} = ${finalVal} (≤4) ➔ 💀 VỠ TRẬN (Nhấc khỏi bàn)!` };
-      if (finalVal <= 6) return { cls: 'text-amber-400', text: `[${d1}+${d2}=${sum}] − ${excess} = ${finalVal} (5–6) ➔ 🏃 RÚT LUI 1 bước + Disordered!` };
-      return { cls: 'text-emerald-400', text: `[${d1}+${d2}=${sum}] − ${excess} = ${finalVal} (≥7) ➔ 🛡️ TRỤ VỮNG (Hold)!` };
+      if (finalVal <= 4) return { cls: 'text-rose-700', text: `[${d1}+${d2}=${sum}] − ${excess} = ${finalVal} (≤4) ➔ 💀 VỠ TRẬN (Nhấc khỏi bàn)!` };
+      if (finalVal <= 6) return { cls: 'text-indigo-700', text: `[${d1}+${d2}=${sum}] − ${excess} = ${finalVal} (5–6) ➔ 🏃 RÚT LUI 1 bước + Disordered!` };
+      return { cls: 'text-teal-700', text: `[${d1}+${d2}=${sum}] − ${excess} = ${finalVal} (≥7) ➔ 🛡️ TRỤ VỮNG (Hold)!` };
     }
 
     function rollBreakInline(prefix) {
@@ -1332,8 +1354,8 @@
       document.querySelectorAll('.dtab-btn').forEach(b => {
         const active = b.getAttribute('data-dtab') === tab;
         b.className = active
-          ? 'dtab-btn py-2 rounded-lg bg-amber-500 text-stone-950 font-extrabold'
-          : 'dtab-btn py-2 rounded-lg bg-stone-900 text-stone-400 hover:text-white';
+          ? 'dtab-btn py-2 rounded-lg bg-slate-900 text-white font-extrabold'
+          : 'dtab-btn py-2 rounded-lg bg-white text-slate-600 hover:bg-slate-200 border border-slate-200';
       });
     }
 
@@ -1343,8 +1365,8 @@
       const res = evalCommandRoll(cmd, mod);
       document.getElementById('dcResult').innerHTML = `
         <div class="flex gap-2">
-          <span class="die-chip bg-stone-100 text-stone-950">${res.d1}</span>
-          <span class="die-chip bg-stone-100 text-stone-950">${res.d2}</span>
+          <span class="die-chip bg-slate-900 text-white">${res.d1}</span>
+          <span class="die-chip bg-slate-900 text-white">${res.d2}</span>
         </div>
         <div class="font-extrabold text-sm ${res.cls}">${res.msg}</div>
       `;
@@ -1358,15 +1380,17 @@
       const sixes = rolls.filter(r => r === 6).length;
 
       const chips = rolls.map(r => {
-        const c = r === 6 ? 'bg-amber-400 text-stone-950 ring-2 ring-amber-200' : (r >= target ? 'bg-emerald-500 text-stone-950' : 'bg-stone-800 text-stone-400');
+        const c = r === 6
+          ? 'bg-indigo-700 text-white ring-2 ring-indigo-300'
+          : (r >= target ? 'bg-teal-600 text-white' : 'bg-slate-200 text-slate-600');
         return `<span class="die-chip ${c}">${r}</span>`;
       }).join('');
 
       document.getElementById('dnResult').innerHTML = `
         <div class="flex flex-wrap justify-center gap-1.5">${chips}</div>
-        <div class="font-extrabold text-sm text-white">
-          Đạt (${target}+): <span class="text-emerald-400">${hits} / ${count}</span>
-          ${sixes > 0 ? `<span class="text-amber-400 ml-2">★ ${sixes} mặt 6 (Pháo: Disordered!)</span>` : ''}
+        <div class="font-extrabold text-sm text-slate-900">
+          Đạt (${target}+): <span class="text-teal-700">${hits} / ${count}</span>
+          ${sixes > 0 ? `<span class="text-indigo-700 ml-2">★ ${sixes} mặt 6 (Pháo: Disordered!)</span>` : ''}
         </div>
       `;
     }
@@ -1379,8 +1403,8 @@
       const res = evalBreakTest(sta, loss, d1, d2);
       document.getElementById('dbResult').innerHTML = `
         <div class="flex gap-2">
-          <span class="die-chip bg-stone-100 text-stone-950">${d1}</span>
-          <span class="die-chip bg-stone-100 text-stone-950">${d2}</span>
+          <span class="die-chip bg-slate-900 text-white">${d1}</span>
+          <span class="die-chip bg-slate-900 text-white">${d2}</span>
         </div>
         <div class="font-extrabold text-xs sm:text-sm ${res.cls}">${res.text}</div>
       `;
